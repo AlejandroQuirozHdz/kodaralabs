@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>03 · Sistemas web — KODARA Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brand.css">
+<style>
+  .post { display: flex; flex-direction: column; }
+  .head { margin-top: 48px; }
+  .head .h1 { font-size: 74px; }
+  .types { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .types .chip { font-size: 18px; padding: 10px 15px; border-radius: 12px; color: #DCE1FF; }
+
+  /* ---------- Dashboard ---------- */
+  .stage { position: relative; margin-top: 40px; }
+  .dash {
+    width: 920px; height: 440px; border-radius: 22px; overflow: hidden;
+    display: grid; grid-template-columns: 74px 1fr;
+    background: #0D1332;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 40px 100px -30px rgba(124,92,255,0.6), 0 20px 50px -20px rgba(0,0,0,0.8);
+  }
+  .side { background: rgba(255,255,255,0.03); border-right: 1px solid rgba(255,255,255,0.07); display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 20px; }
+  .side img { width: 36px; height: 36px; margin-bottom: 10px; }
+  .side span { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--muted); }
+  .side span.on { background: rgba(124,92,255,0.22); color: #CFC4FF; }
+  .side svg { width: 20px; height: 20px; }
+
+  .main { padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .mhead { display: flex; align-items: center; justify-content: space-between; }
+  .mhead h3 { font: 700 22px/1 var(--font-head); letter-spacing: -0.02em; }
+  .mhead .who { display: flex; align-items: center; gap: 10px; }
+  .mhead .date { padding: 8px 12px; border-radius: 9px; background: rgba(255,255,255,0.06); font: 500 13px/1 var(--font-body); color: var(--muted); }
+  .mhead .av { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--magenta), var(--violet)); }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .kpi { padding: 14px 14px; border-radius: 14px; background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.08); }
+  .kpi .t { font: 500 12px/1 var(--font-body); color: var(--muted); }
+  .kpi .v { font: 700 24px/1 var(--font-head); letter-spacing: -0.02em; margin-top: 10px; }
+  .kpi .d { display: inline-block; margin-top: 8px; font: 600 11px/1 var(--font-body); color: #4ADE80; padding: 4px 7px; border-radius: 6px; background: rgba(74,222,128,0.12); }
+  .kpi .d.c { color: var(--cyan); background: rgba(34,211,238,0.12); }
+
+  .row { display: grid; grid-template-columns: 1.65fr 1fr; gap: 12px; flex: 1; }
+  .card { border-radius: 14px; background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.08); padding: 14px 16px; position: relative; }
+  .card .ct { display: flex; justify-content: space-between; align-items: center; font: 600 14px/1 var(--font-body); }
+  .card .ct small { font: 500 12px/1 var(--font-body); color: var(--muted); }
+  .chart { width: 100%; height: 170px; margin-top: 8px; display: block; }
+
+  .bars { display: flex; align-items: flex-end; gap: 10px; height: 120px; margin-top: 18px; padding: 0 4px; }
+  .bars i { flex: 1; border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, var(--violet), rgba(124,92,255,0.25)); display: block; }
+  .bars i.hl { background: linear-gradient(180deg, var(--cyan), rgba(34,211,238,0.25)); box-shadow: 0 0 20px rgba(34,211,238,0.45); }
+  .days { display: flex; gap: 10px; padding: 0 4px; margin-top: 8px; }
+  .days span { flex: 1; text-align: center; font: 500 11px/1 var(--font-body); color: var(--muted); }
+  .stock { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .stock div { display: flex; justify-content: space-between; font: 500 12px/1 var(--font-body); color: var(--muted); }
+  .stock b { color: var(--text); font-weight: 600; }
+
+  /* Notificaciones flotantes */
+  .float { position: absolute; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 16px; font: 600 17px/1.15 var(--font-body); }
+  .float small { display: block; font: 500 13px/1.2 var(--font-body); color: var(--muted); margin-top: 3px; }
+  .float .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--grad); }
+  .float .ic svg { width: 22px; height: 22px; color: #fff; }
+  .f1 { right: -14px; top: -44px; }
+  .f2 { right: 40px; bottom: -20px; }
+  .f2 .ic { background: linear-gradient(135deg, var(--magenta), var(--violet)); }
+
+  .bottom { margin-top: auto; }
+</style>
+</head>
+<body>
+<main class="canvas post">
+  <div class="grid-bg"></div>
+  <div class="glow violet" style="width:600px;height:500px;left:-200px;top:-180px"></div>
+  <div class="glow cyan" style="width:520px;height:420px;right:-180px;top:380px;opacity:.8"></div>
+
+  <header class="top">
+    <div class="brand">
+      <img class="mark" src="../../assets/logo-mark.svg" alt="KODARA Labs">
+      <div class="wordmark"><span class="k">KODARA</span><span class="l">LABS</span></div>
+    </div>
+    <div class="pill"><span class="dot"></span>Sistemas web</div>
+  </header>
+
+  <section class="head">
+    <h1 class="h1">Controla tu negocio<br>desde <span class="grad-text">cualquier lugar.</span></h1>
+    <div class="types">
+      <span class="chip">Administrativos</span>
+      <span class="chip">Inventarios</span>
+      <span class="chip">Punto de venta</span>
+      <span class="chip">CRM</span>
+      <span class="chip">Paneles</span>
+    </div>
+  </section>
+
+  <section class="stage">
+    <div class="dash">
+      <aside class="side">
+        <img src="../../assets/logo-mark.svg" alt="">
+        <span class="on"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span>
+        <span><svg class="ico" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span>
+        <span><svg class="ico" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></span>
+        <span><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+      </aside>
+      <div class="main">
+        <div class="mhead">
+          <h3>Panel general</h3>
+          
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="t">Ventas del día</div><div class="v">$24,580</div><span class="d">▲ 12%</span></div>
+          <div class="kpi"><div class="t">Pedidos</div><div class="v">148</div><span class="d">▲ 8%</span></div>
+          <div class="kpi"><div class="t">Productos</div><div class="v">1,206</div><span class="d c">En stock</span></div>
+          <div class="kpi"><div class="t">Clientes</div><div class="v">3,412</div><span class="d">▲ 5%</span></div>
+        </div>
+        <div class="row">
+          <div class="card">
+            <div class="ct">Ingresos <small>Últimos 30 días</small></div>
+            <svg class="chart" viewBox="0 0 440 190" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#7C5CFF" stop-opacity="0.55"/>
+                  <stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#22D3EE"/>
+                </linearGradient>
+              </defs>
+              <g stroke="rgba(154,163,199,0.12)" stroke-width="1">
+                <line x1="0" y1="40" x2="440" y2="40"/><line x1="0" y1="90" x2="440" y2="90"/><line x1="0" y1="140" x2="440" y2="140"/>
+              </g>
+              <path d="M0 150 C 30 140, 50 120, 80 126 S 130 150, 160 118 S 210 70, 240 88 S 290 120, 320 80 S 380 30, 410 42 L 440 30 L 440 190 L 0 190 Z" fill="url(#area)"/>
+              <path d="M0 150 C 30 140, 50 120, 80 126 S 130 150, 160 118 S 210 70, 240 88 S 290 120, 320 80 S 380 30, 410 42 L 440 30" fill="none" stroke="url(#line)" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="320" cy="80" r="6" fill="#0D1332" stroke="#22D3EE" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="card">
+            <div class="ct">Ventas por día <small>Semana</small></div>
+            <div class="bars">
+              <i style="height:45%"></i><i style="height:62%"></i><i style="height:38%"></i><i style="height:74%"></i><i class="hl" style="height:96%"></i><i style="height:70%"></i><i style="height:52%"></i>
+            </div>
+            <div class="days"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="float glass f1">
+      <span class="ic"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>
+      <span>Desde tu celular<small>Acceso 24/7 en la nube</small></span>
+    </div>
+    <div class="float glass f2">
+      <span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+      <span>Alerta de inventario<small>Stock bajo en 3 productos</small></span>
+    </div>
+  </section>
+
+  <footer class="bottom">
+    <div class="url">kodaralabs.github.io</div>
+    <div class="cta">Cotiza gratis por WhatsApp
+      <svg class="ico" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

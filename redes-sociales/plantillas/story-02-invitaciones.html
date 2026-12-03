@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Historia 02 · Invitaciones — KODARA Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="invitacion.css">
+<style>
+  .story { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .brand .mark { width: 64px; height: 64px; }
+  .wordmark .k { font-size: 36px; }
+  .wordmark .l { font-size: 16px; }
+
+  .hero { margin-top: 64px; }
+  .hero .eyebrow { color: var(--gold); font-size: 24px; letter-spacing: 0.14em; }
+  .hero .h1 { margin-top: 24px; font-size: 100px; }
+
+  /* teléfono más grande para la historia */
+  .phone-wrap { margin-top: 50px; height: calc(748px * 1.28); }
+  .phone-wrap .phone { transform: scale(1.28); transform-origin: top center; }
+
+  .tags { margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 880px; }
+  .tags span { padding: 14px 24px; border-radius: 999px; font: 600 24px/1 var(--font-body); background: rgba(244,114,182,0.1); border: 1px solid rgba(244,114,182,0.32); color: #FFD3E8; }
+
+  .bottom { margin-top: auto; flex-direction: column; gap: 22px; }
+  .cta.warm { background: var(--grad-warm); color: #2A0F22; font-size: 34px; padding: 30px 52px; gap: 18px; box-shadow: 0 18px 50px -12px rgba(244,114,182,0.7), inset 0 1px 0 rgba(255,255,255,0.45); }
+  .cta svg { width: 34px; height: 34px; }
+  .url { font-size: 26px; }
+</style>
+</head>
+<body>
+<main class="canvas story">
+  <div class="dots-bg"></div>
+  <div class="glow magenta" style="width:800px;height:760px;left:140px;top:640px"></div>
+  <div class="glow violet" style="width:700px;height:600px;left:-300px;top:-200px"></div>
+  <div class="glow gold" style="width:520px;height:440px;right:-160px;bottom:120px"></div>
+
+  <header class="top">
+    <div class="brand">
+      <img class="mark" src="../../assets/logo-mark.svg" alt="KODARA Labs">
+      <div class="wordmark"><span class="k">KODARA</span><span class="l">LABS</span></div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Bodas · XV años · Bautizos · Eventos</div>
+    <h1 class="h1">Invitaciones<br>que <span class="grad-warm-text">enamoran.</span></h1>
+  </section>
+
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="screen inv"><span class="frame"></span>
+        <div class="inv-top">Mis XV años</div>
+        <div class="mono"><span>V</span></div>
+        <div class="inv-title">Valentina</div>
+        <div class="inv-date">Sábado 22 de mayo · 2027</div>
+        <div class="count">
+          <div><b>172</b><span>Días</span></div>
+          <div><b>09</b><span>Hrs</span></div>
+          <div><b>30</b><span>Min</span></div>
+          <div><b>45</b><span>Seg</span></div>
+        </div>
+        <div class="music">
+          <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+          <span class="mt">Mi canción favorita</span>
+          <span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="place">
+          <span class="map"></span>
+          <span><b>Misa y recepción</b><small>Ver ubicación en el mapa</small></span>
+        </div>
+        <div class="gallery"><i></i><i></i><i></i></div>
+        <div class="rsvp">Confirmar asistencia</div>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="bottom">
+    <div class="cta warm">Pide la tuya por WhatsApp
+      <svg class="ico" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </div>
+    <div class="url"><b>kodaralabs.github.io</b></div>
+  </footer>
+</main>
+</body>
+</html>

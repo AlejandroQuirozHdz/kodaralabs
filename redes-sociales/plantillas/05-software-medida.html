@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>05 · Software a la medida — KODARA Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brand.css">
+<style>
+  .post { display: flex; flex-direction: column; }
+  .hero { margin-top: 54px; }
+  .hero .h1 { font-size: 76px; }
+  .chips { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .chips .chip { font-size: 19px; padding: 11px 17px; border-radius: 13px; color: var(--muted); }
+
+  .stage { position: relative; margin-top: 34px; }
+  .editor { border-radius: 22px; overflow: hidden; width: 760px; }
+  .bar { display: flex; align-items: center; gap: 9px; padding: 15px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); }
+  .bar i { width: 13px; height: 13px; border-radius: 50%; background: #FF5F57; }
+  .bar i:nth-child(2) { background: #FEBC2E; } .bar i:nth-child(3) { background: #28C840; }
+  .tab { margin-left: 16px; padding: 7px 14px; border-radius: 9px; background: rgba(124,92,255,0.16); border: 1px solid rgba(124,92,255,0.3); font: 500 15px/1 var(--font-mono); color: #CFC4FF; }
+  pre { margin: 0; padding: 22px 26px 26px 0; font: 500 19px/1.62 var(--font-mono); color: #C9D1F5; display: grid; grid-template-columns: 58px 1fr; }
+  .ln { color: rgba(154,163,199,0.38); text-align: right; padding-right: 20px; user-select: none; }
+  .k { color: #C792EA; } .s { color: #A5E8A0; } .f { color: #82AAFF; } .c { color: #5C6691; font-style: italic; } .n { color: #F78C6C; } .p { color: #22D3EE; }
+  .cur { display: inline-block; width: 10px; height: 22px; background: var(--cyan); vertical-align: -4px; box-shadow: 0 0 12px var(--cyan); }
+
+  .float { position: absolute; display: flex; align-items: center; gap: 14px; padding: 15px 20px; border-radius: 18px; }
+  .float .icon-tile { width: 46px; height: 46px; border-radius: 13px; }
+  .float .icon-tile svg { width: 23px; height: 23px; }
+  .float b { display: block; font: 600 19px/1.15 var(--font-head); }
+  .float small { display: block; margin-top: 4px; font: 500 15px/1.2 var(--font-body); color: var(--muted); }
+  .f1 { right: 0; top: 46px; }
+  .f2 { right: 30px; top: 196px; }
+  .f3 { right: 0; top: 346px; }
+  .ok { color: #34D399; }
+
+  .bottom { margin-top: auto; }
+</style>
+</head>
+<body>
+<main class="canvas post">
+  <div class="grid-bg"></div>
+  <div class="glow violet" style="width:620px;height:520px;left:-220px;top:-180px"></div>
+  <div class="glow cyan" style="width:520px;height:420px;right:-160px;bottom:40px"></div>
+
+  <header class="top">
+    <div class="brand">
+      <img class="mark" src="../../assets/logo-mark.svg" alt="KODARA Labs">
+      <div class="wordmark"><span class="k">KODARA</span><span class="l">LABS</span></div>
+    </div>
+    <div class="pill"><span class="dot"></span>Software a la medida</div>
+  </header>
+
+  <section class="hero">
+    <h1 class="h1">Si lo imaginas,<br><span class="grad-text">lo programamos.</span></h1>
+    <div class="chips">
+      <span class="chip">Automatización</span>
+      <span class="chip">Integraciones</span>
+      <span class="chip">APIs</span>
+      <span class="chip">Apps web</span>
+    </div>
+  </section>
+
+  <section class="stage">
+    <div class="editor glass">
+      <div class="bar"><i></i><i></i><i></i><span class="tab">automatizar.js</span></div>
+<pre><span class="ln">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</span><code><span class="c">// Tu proceso, sin trabajo manual</span>
+<span class="k">const</span> <span class="p">flujo</span> = <span class="f">kodara</span>.<span class="f">crear</span>({
+  origen: <span class="s">'tus pedidos'</span>,
+  tareas: [<span class="s">'facturar'</span>, <span class="s">'avisar'</span>],
+  reportes: <span class="n">true</span>,
+});
+
+<span class="k">await</span> <span class="p">flujo</span>.<span class="f">ejecutar</span>();
+<span class="c">// ✓ Listo, en automático</span> <span class="cur"></span></code></pre>
+    </div>
+
+    <div class="float glass f1">
+      <div class="icon-tile"><svg class="ico" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <div><b>Tarea automatizada</b><small><span class="ok">●</span> Ejecutándose sola</small></div>
+    </div>
+    <div class="float glass f2">
+      <div class="icon-tile"><svg class="ico" viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 1 1 0 10h-2M8 12h8"/></svg></div>
+      <div><b>Sistemas conectados</b><small>Tus herramientas, juntas</small></div>
+    </div>
+    <div class="float glass f3">
+      <div class="icon-tile"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg></div>
+      <div><b>Reporte enviado</b><small>Directo a tu correo</small></div>
+    </div>
+  </section>
+
+  <footer class="bottom">
+    <div class="url">kodaralabs.github.io</div>
+    <div class="cta">Cotiza gratis por WhatsApp
+      <svg class="ico" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

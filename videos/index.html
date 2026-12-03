@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estudio de video · KODARA Labs</title>
+<meta name="description" content="Videos publicitarios animados para Reels, TikTok, Estados de WhatsApp y tu feed. Formatos vertical 9:16 y cuadrado 1:1. KODARA Labs.">
+<meta name="theme-color" content="#070A1A">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='6' y1='4' x2='58' y2='60' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%237C5CFF'/%3E%3Cstop offset='.55' stop-color='%235B7BFF'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='url(%23g)'/%3E%3Cpath d='M19.5 47 L26.5 17' stroke='%23fff' stroke-width='6.2' stroke-linecap='round' fill='none'/%3E%3Cpath d='M45 17.5 L30.5 32 L45 46.5' stroke='%23fff' stroke-width='6.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script>
+  // Modo incrustado y formato antes del primer pintado (evita parpadeos).
+  (function () {
+    var q = new URLSearchParams(location.search), r = document.documentElement;
+    if (q.get('embed') === '1') r.classList.add('is-embed');
+    if (q.get('format') === 'square') r.classList.add('fmt-square');
+  })();
+</script>
+<style>
+  :root {
+    --bg: #070A1A;
+    --bg-2: #0B1028;
+    --surface: rgba(255, 255, 255, 0.04);
+    --surface-2: rgba(255, 255, 255, 0.07);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-2: rgba(255, 255, 255, 0.16);
+    --text: #F5F7FF;
+    --muted: #9AA3C7;
+    --violet: #7C5CFF;
+    --cyan: #22D3EE;
+    --magenta: #F472B6;
+    --green: #34D399;
+    --grad: linear-gradient(120deg, var(--violet), var(--cyan));
+    --grad-hot: linear-gradient(120deg, var(--magenta), var(--violet) 50%, var(--cyan));
+    --radius: 20px;
+    --font-head: "Space Grotesk", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --vh: 100vh;
+  }
+  @supports (height: 100svh) { :root { --vh: 100svh; } }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; }
+  h1, h2, h3 { font-family: var(--font-head); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 .5em; }
+  p { margin: 0 0 1em; }
+  ::selection { background: var(--violet); color: #fff; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 10px; }
+  .container { width: min(1180px, 100% - 32px); margin-inline: auto; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .grad-text { background: var(--grad-hot); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* Fondo con luces */
+  .glow-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .glow-bg::before, .glow-bg::after {
+    content: ""; position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(40px); opacity: .35;
+  }
+  .glow-bg::before { background: radial-gradient(circle, rgba(124, 92, 255, .55), transparent 60%); top: -30vmax; left: -20vmax; }
+  .glow-bg::after { background: radial-gradient(circle, rgba(34, 211, 238, .35), transparent 60%); bottom: -35vmax; right: -25vmax; }
+
+  /* Botones */
+  .btn {
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 48px; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--border-2);
+    background: var(--surface-2); font-weight: 600; cursor: pointer; overflow: hidden; white-space: nowrap;
+    transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, opacity .2s;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, .28); }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn-grad { background: var(--grad); border-color: transparent; color: #fff; box-shadow: 0 12px 34px -12px rgba(124, 92, 255, .8); }
+  .btn-grad:hover { box-shadow: 0 16px 40px -12px rgba(34, 211, 238, .7); }
+  .btn-wa { background: linear-gradient(120deg, #1FAF5B, #25D366); border-color: transparent; color: #fff; box-shadow: 0 12px 34px -14px rgba(37, 211, 102, .8); }
+  .btn[disabled], .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; transform: none; }
+
+  /* Navegación */
+  .nav { position: sticky; top: 0; z-index: 20; background: rgba(7, 10, 26, .72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+  .nav .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; letter-spacing: .01em; }
+  .brand svg { width: 34px; height: 34px; }
+  .brand small { color: var(--muted); font-weight: 500; }
+  .nav-links { display: flex; align-items: center; gap: 10px; }
+  .nav-links .back { color: var(--muted); font-size: .95rem; padding: 8px 10px; }
+  .nav-links .back:hover { color: var(--text); }
+  .nav .btn { min-height: 40px; padding: 8px 16px; font-size: .92rem; }
+
+  /* Hero */
+  .hero { padding: clamp(40px, 7vw, 84px) 0 clamp(28px, 4vw, 44px); text-align: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid var(--border-2); background: var(--surface); color: var(--muted); font-size: .85rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  }
+  .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--magenta); box-shadow: 0 0 12px var(--magenta); }
+  .hero h1 { font-size: clamp(2.3rem, 6vw, 4.3rem); margin: 18px auto 16px; max-width: 14ch; }
+  .hero .lead { color: var(--muted); font-size: clamp(1.02rem, 1.6vw, 1.2rem); max-width: 60ch; margin: 0 auto 26px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .platforms { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 26px; padding: 0; list-style: none; }
+  .platforms li { font-size: .85rem; color: var(--muted); padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+
+  /* Estudio */
+  #estudio { scroll-margin-top: 84px; }
+  .studio {
+    --pw: max(290px, min(430px, calc((var(--vh) - 250px) * 0.5625)));
+    display: grid; grid-template-columns: var(--pw) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start;
+    padding: clamp(18px, 3vw, 28px); border-radius: 28px; border: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .01));
+  }
+  .player-col { width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .fmt-square .studio { --pw: max(320px, min(540px, calc(var(--vh) - 270px))); }
+
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+  .seg button {
+    display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 6px; border-radius: 10px; border: 0;
+    background: transparent; cursor: pointer; color: var(--muted); font-weight: 600; font-size: .92rem; line-height: 1.2; transition: background .2s, color .2s;
+  }
+  .seg button small { font-weight: 500; font-size: .74rem; opacity: .85; }
+  .seg button[aria-pressed="true"] { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px rgba(124, 92, 255, .55); }
+  .seg button:hover { color: var(--text); }
+
+  .player { border-radius: 22px; background: #050714; border: 1px solid var(--border-2); overflow: hidden; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(124, 92, 255, .08); }
+  .stage { position: relative; aspect-ratio: 9 / 16; background: #070A1A; }
+  .fmt-square .stage { aspect-ratio: 1 / 1; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .bigplay {
+    position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .35);
+    background: rgba(7, 10, 26, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: grid; place-items: center; cursor: pointer;
+    transition: opacity .25s, transform .25s;
+  }
+  .bigplay svg { width: 34px; height: 34px; margin-left: 4px; }
+  .bigplay:hover { transform: scale(1.06); }
+  .is-playing .bigplay, .is-recording .bigplay { opacity: 0; pointer-events: none; transform: scale(.9); }
+  .stage-hit { position: absolute; inset: 0; cursor: pointer; background: transparent; border: 0; }
+  .rec-badge {
+    position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+    background: rgba(7, 10, 26, .78); border: 1px solid rgba(251, 113, 133, .5); font-size: .85rem; font-weight: 600;
+  }
+  .rec-badge[hidden] { display: none; }
+  .rec-badge .dot { width: 9px; height: 9px; border-radius: 50%; background: #FB7185; animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
+
+  .controls { padding: 10px 12px 12px; display: grid; gap: 8px; background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .015)); border-top: 1px solid var(--border); }
+  .progress { position: relative; height: 22px; cursor: pointer; touch-action: none; display: flex; align-items: center; }
+  .progress .track { position: relative; width: 100%; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .12); }
+  .progress .fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: var(--grad); }
+  .progress .thumb { position: absolute; top: 50%; left: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(124, 92, 255, .35); transition: transform .15s; }
+  .progress:hover .thumb, .progress.dragging .thumb { transform: scale(1.15); }
+  .progress .marks { position: absolute; inset: 0; pointer-events: none; }
+  .progress .marks i { position: absolute; top: -2px; width: 2px; height: 10px; border-radius: 2px; background: rgba(255, 255, 255, .28); }
+  .row { display: flex; align-items: center; gap: 6px; }
+  .icon-btn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid transparent; background: transparent; display: grid; place-items: center; cursor: pointer; transition: background .2s; }
+  .icon-btn:hover { background: var(--surface-2); }
+  .icon-btn svg { width: 22px; height: 22px; }
+  .time { font-variant-numeric: tabular-nums; font-size: .9rem; color: var(--muted); margin-left: 4px; }
+  .row .spacer { flex: 1; }
+  .badge-fmt { font-size: .78rem; color: var(--muted); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); }
+  .is-recording .controls, .is-recording .seg, .is-recording .spots { pointer-events: none; opacity: .5; }
+
+  .download { display: grid; gap: 6px; }
+  .download .btn { width: 100%; min-height: 54px; font-size: 1.02rem; }
+  .dl-bar { position: absolute; inset: auto 0 0 0; height: 4px; width: 0; background: rgba(255, 255, 255, .85); transition: width .2s linear; }
+  .hint { color: var(--muted); font-size: .85rem; text-align: center; margin: 0; }
+  .status { margin: 0; font-size: .9rem; text-align: center; min-height: 1.4em; }
+  .status.error { color: #FDA4AF; }
+  .status.ok { color: #6EE7B7; }
+
+  .side h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin-bottom: 6px; }
+  .side > p { color: var(--muted); margin-bottom: 18px; }
+  .spots { display: grid; gap: 12px; }
+  .spot-card {
+    display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; text-align: left; width: 100%;
+    padding: 12px; border-radius: 18px; border: 1px solid var(--border); background: var(--surface); cursor: pointer;
+    transition: border-color .2s, background .2s, transform .2s;
+  }
+  .spot-card:hover { border-color: var(--border-2); transform: translateY(-1px); }
+  .spot-card[aria-pressed="true"] { background: rgba(124, 92, 255, .1); border-color: rgba(124, 92, 255, .6); box-shadow: 0 0 0 1px rgba(124, 92, 255, .25), 0 18px 40px -24px rgba(124, 92, 255, .9); }
+  .thumb-wrap { position: relative; width: 96px; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #0B1028; }
+  .thumb-wrap canvas { width: 100%; height: 100%; display: block; }
+  .thumb-wrap .dur { position: absolute; right: 6px; bottom: 6px; font-size: .72rem; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: rgba(7, 10, 26, .8); }
+  .spot-card .kicker { font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); }
+  .spot-card h3 { font-size: 1.08rem; margin: 2px 0 4px; letter-spacing: -0.01em; }
+  .spot-card p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.45; }
+  .spot-card[aria-pressed="true"] .kicker { color: var(--magenta); }
+
+  .info { margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .info div { padding: 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); }
+  .info strong { display: block; font-family: var(--font-head); font-size: 1.02rem; }
+  .info span { color: var(--muted); font-size: .86rem; }
+
+  /* Pasos */
+  .steps { padding: clamp(56px, 8vw, 96px) 0 0; }
+  .steps h2 { text-align: center; font-size: clamp(1.8rem, 4vw, 2.8rem); }
+  .steps > .container > p { text-align: center; color: var(--muted); max-width: 56ch; margin: 0 auto 32px; }
+  .steps ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+  .steps li { position: relative; padding: 24px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); counter-increment: s; }
+  .steps li::before {
+    content: "0" counter(s); display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; margin-bottom: 14px;
+    font-family: var(--font-head); font-weight: 700; background: var(--grad); color: #fff;
+  }
+  .steps h3 { font-size: 1.2rem; }
+  .steps li p { color: var(--muted); margin: 0; font-size: .95rem; }
+
+  /* CTA final */
+  .cta-band { margin: clamp(56px, 8vw, 96px) auto; padding: clamp(28px, 5vw, 56px); border-radius: 28px; text-align: center; position: relative; overflow: hidden; border: 1px solid rgba(124, 92, 255, .35); background: radial-gradient(120% 140% at 0% 0%, rgba(124, 92, 255, .28), transparent 55%), radial-gradient(120% 140% at 100% 100%, rgba(34, 211, 238, .2), transparent 55%), var(--bg-2); }
+  .cta-band h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); max-width: 20ch; margin-inline: auto; }
+  .cta-band p { color: var(--muted); max-width: 52ch; margin: 0 auto 24px; }
+  .cta-band .phone { display: block; margin-top: 14px; color: var(--muted); font-size: .95rem; }
+
+  footer { border-top: 1px solid var(--border); padding: 26px 0 34px; color: var(--muted); font-size: .9rem; }
+  footer .container { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; align-items: center; }
+
+  @media (max-width: 900px) {
+    .studio { grid-template-columns: minmax(0, 1fr); --pw: max(260px, min(420px, calc((var(--vh) - 220px) * 0.5625))); }
+    .fmt-square .studio { --pw: 560px; }
+    .player-col { justify-self: center; width: min(100%, var(--pw)); }
+    .side { order: 2; }
+  }
+  @media (max-width: 720px) {
+    .steps ol { grid-template-columns: minmax(0, 1fr); }
+    .nav-links .back span { display: none; }
+  }
+  @media (max-width: 480px) {
+    .studio { padding: 12px; border-radius: 22px; }
+    .studio { --pw: 400px; }
+    .spot-card { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; }
+    .thumb-wrap { width: 76px; }
+    .info { grid-template-columns: minmax(0, 1fr); }
+    .nav .btn span { display: none; }
+    .brand small { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  /* ===== Modo incrustado (?embed=1) ===== */
+  #embed { display: none; }
+  html.is-embed, html.is-embed body { height: 100%; overflow: hidden; background: #070A1A; }
+  html.is-embed #site, html.is-embed .glow-bg { display: none; }
+  html.is-embed #embed { position: fixed; inset: 0; display: grid; place-items: center; background: #070A1A; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #embed canvas { display: block; width: min(100vw, calc(var(--vh) * 9 / 16)); height: auto; aspect-ratio: 9 / 16; }
+  html.fmt-square #embed canvas { width: min(100vw, var(--vh)); aspect-ratio: 1 / 1; }
+  .embed-ind {
+    position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(7, 10, 26, .6); border: 1px solid rgba(255, 255, 255, .25); opacity: 0; transition: opacity .35s; pointer-events: none;
+  }
+  .embed-ind svg { width: 14px; height: 14px; }
+  .embed-ind.show, .embed-paused .embed-ind { opacity: .85; }
+</style>
+</head>
+<body>
+<div class="glow-bg" aria-hidden="true"></div>
+
+<!-- ===================== Página ===================== -->
+<div id="site">
+  <header class="nav">
+    <div class="container">
+      <a class="brand" href="../index.html" aria-label="KODARA Labs, ir al inicio">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7C5CFF"/><stop offset=".55" stop-color="#5B7BFF"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lg)"/><path d="M19.5 47 L26.5 17" stroke="#fff" stroke-width="6.2" stroke-linecap="round" fill="none"/><path d="M45 17.5 L30.5 32 L45 46.5" stroke="#fff" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        KODARA <small>Labs</small>
+      </a>
+      <nav class="nav-links" aria-label="Principal">
+        <a class="back" href="../index.html">← <span>Volver al sitio</span></a>
+        <a class="btn btn-wa js-wa" href="https://wa.me/525653491725" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          <span>Cotizar</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <span class="eyebrow"><i></i> Nuevo · Estudio de video</span>
+      <h1>Videos animados <span class="grad-text">para tus redes</span></h1>
+      <p class="lead">Spots publicitarios de 15 segundos con animación profesional: tipografía en movimiento, transiciones y tu marca en cada cuadro. Listos para publicar en Reels, TikTok, Estados de WhatsApp y el feed de Facebook e Instagram.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-grad js-wa" href="https://wa.me/525653491725" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          Quiero un video para mi negocio
+        </a>
+        <a class="btn" href="#estudio">Ver ejemplos</a>
+      </div>
+      <ul class="platforms" aria-label="Plataformas">
+        <li>Reels</li><li>TikTok</li><li>Estados de WhatsApp</li><li>Feed 1:1</li><li>Historias</li>
+      </ul>
+    </section>
+
+    <section class="container" id="estudio" aria-labelledby="estudio-title">
+      <h2 id="estudio-title" class="sr-only">Estudio de video</h2>
+      <div class="studio">
+        <div class="player-col">
+          <div class="seg" role="group" aria-label="Formato del video">
+            <button type="button" data-format="vertical" aria-pressed="true">Vertical 9:16<small>Reels · TikTok · Estados</small></button>
+            <button type="button" data-format="square" aria-pressed="false">Cuadrado 1:1<small>Feed</small></button>
+          </div>
+
+          <div class="player" id="player">
+            <div class="stage" id="stage">
+              <canvas id="screen" role="img" aria-label="Vista previa del video animado"></canvas>
+              <button type="button" class="stage-hit" id="stageHit" aria-label="Reproducir o pausar"></button>
+              <button type="button" class="bigplay" id="bigPlay" aria-label="Reproducir">
+                <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+              </button>
+              <div class="rec-badge" id="recBadge" hidden><span class="dot"></span><span id="recText">Grabando… 0%</span></div>
+            </div>
+            <div class="controls">
+              <div class="progress" id="progress" role="slider" tabindex="0" aria-label="Posición del video" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" aria-valuetext="0 segundos">
+                <div class="track"><div class="marks" id="marks"></div><div class="fill" id="fill"></div><div class="thumb" id="thumb"></div></div>
+              </div>
+              <div class="row">
+                <button type="button" class="icon-btn" id="playBtn" aria-label="Reproducir">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" id="playIcon"><path d="M7 4.5v15l12-7.5z"/></svg>
+                </button>
+                <button type="button" class="icon-btn" id="restartBtn" aria-label="Reiniciar">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+                </button>
+                <span class="time" id="time">0:00 / 0:15</span>
+                <span class="spacer"></span>
+                <span class="badge-fmt" id="badgeFmt">1080×1920</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="download">
+            <button type="button" class="btn btn-grad" id="dlBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              <span id="dlLabel">Descargar video</span>
+              <span class="dl-bar" id="dlBar"></span>
+            </button>
+            <p class="hint" id="dlHint">Se graba en tiempo real a resolución completa.</p>
+            <p class="status" id="status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="side">
+          <h2>Elige un spot</h2>
+          <p>Tres ejemplos hechos con nuestro motor de animación. El tuyo lo diseñamos con tu marca, tus colores y tu mensaje.</p>
+          <div class="spots" id="spots"></div>
+          <div class="info">
+            <div><strong>2 formatos</strong><span>Vertical 1080×1920 y cuadrado 1080×1080</span></div>
+            <div><strong>12–16 segundos</strong><span>La duración ideal para captar atención</span></div>
+            <div><strong>Tu marca</strong><span>Logo, colores, textos y llamada a la acción</span></div>
+            <div><strong>Listo para publicar</strong><span>Archivo de video para subir a tus redes</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps" aria-labelledby="pasos">
+      <div class="container">
+        <h2 id="pasos">¿Cómo funciona?</h2>
+        <p>Sin complicaciones: tú nos cuentas qué quieres comunicar y nosotros nos encargamos del resto.</p>
+        <ol>
+          <li><h3>Nos cuentas tu idea</h3><p>Por WhatsApp nos compartes tu negocio, tu promoción y tu logotipo.</p></li>
+          <li><h3>Creamos el guion y la animación</h3><p>Diseñamos cada escena con tu marca y te mostramos una vista previa.</p></li>
+          <li><h3>Recibes tu video</h3><p>En formato vertical y cuadrado, listo para Reels, TikTok, Estados y tu feed.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="cta-band">
+        <h2>¿Quieres un video así <span class="grad-text">para tu negocio?</span></h2>
+        <p>Más de 9 años creando páginas web, sistemas, invitaciones digitales y software a la medida. Ahora también videos publicitarios animados.</p>
+        <a class="btn btn-grad js-wa" href="https://wa.me/525653491725" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          Quiero un video para mi negocio
+        </a>
+        <span class="phone">Cotiza gratis por WhatsApp: +52 56 5349 1725</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year">2026</span> KODARA Labs · Páginas web, sistemas, invitaciones, software y videos</span>
+      <a href="https://wa.me/525653491725" class="js-wa" target="_blank" rel="noopener">WhatsApp +52 56 5349 1725</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ===================== Modo incrustado ===================== -->
+<div id="embed" aria-label="Video animado de KODARA Labs">
+  <canvas id="embedCanvas" role="img" aria-label="Video publicitario animado"></canvas>
+  <div class="embed-ind" id="embedInd" aria-hidden="true"></div>
+</div>
+
+<script src="motion.js"></script>
+<script>
+(function () {
+  'use strict';
+  var KM = window.KodaraMotion;
+  if (!KM) return;
+
+  var WA_NUMBER = '525653491725';
+  var SPOTS = KM.spots;
+  var qs = new URLSearchParams(location.search);
+  var isEmbed = qs.get('embed') === '1';
+  var spotId = SPOTS[qs.get('spot')] ? qs.get('spot') : 'marca';
+  var format = qs.get('format') === 'square' ? 'square' : 'vertical';
+  var tq = qs.get('t');
+  var tParam = tq !== null && tq !== '' && isFinite(+tq) ? +tq : null;
+  var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var ap = qs.get('autoplay');
+  var autoplay = ap === '1' ? true : ap === '0' ? false : (isEmbed ? true : !reduce);
+  if (tParam !== null) autoplay = false;
+  var root = document.documentElement;
+
+  var ICON_PLAY = '<path d="M7 4.5v15l12-7.5z"/>';
+  var ICON_PAUSE = '<path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/>';
+
+  function fmtTime(s) { s = Math.max(0, Math.floor(s + 1e-6)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  /** Escala de render para la vista previa: lo justo para la pantalla (ahorra GPU en celulares). */
+  function fitScale(canvas) {
+    var h = canvas.getBoundingClientRect().height || 600;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var H = format === 'square' ? 1080 : 1920;
+    return clamp(Math.ceil((h * dpr / H) * 10) / 10, 0.3, 1);
+  }
+
+  if (isEmbed) initEmbed(); else initSite();
+
+  /* =================== Modo incrustado =================== */
+  function initEmbed() {
+    var canvas = document.getElementById('embedCanvas');
+    var stage = document.getElementById('embed');
+    var ind = document.getElementById('embedInd');
+    var ctrl = KM.mount(canvas, spotId, { format: format, loop: true, autoplay: autoplay, scale: fitScale(canvas) });
+    var userPaused = !autoplay, autoPaused = false, indTimer = 0;
+    if (tParam !== null) ctrl.seek(tParam);
+    function showInd() {
+      ind.innerHTML = '<svg viewBox="0 0 24 24" fill="#fff">' + (ctrl.playing ? ICON_PAUSE : ICON_PLAY) + '</svg>';
+      root.classList.toggle('embed-paused', !ctrl.playing);
+      ind.classList.add('show');
+      clearTimeout(indTimer);
+      indTimer = setTimeout(function () { ind.classList.remove('show'); }, 1100);
+    }
+    stage.addEventListener('click', function () {
+      ctrl.toggle();
+      userPaused = !ctrl.playing;
+      showInd();
+    });
+    root.classList.toggle('embed-paused', !autoplay);
+    if (!autoplay) ind.innerHTML = '<svg viewBox="0 0 24 24" fill="#fff">' + ICON_PLAY + '</svg>';
+    function autoPause(hidden) {
+      if (hidden && ctrl.playing) { ctrl.pause(); autoPaused = true; }
+      else if (!hidden && autoPaused && !userPaused) { ctrl.play(); autoPaused = false; }
+    }
+    document.addEventListener('visibilitychange', function () { autoPause(document.hidden); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { autoPause(!es[0].isIntersecting); }, { threshold: 0.05 }).observe(canvas);
+    }
+    var rt = 0;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { ctrl.setScale(fitScale(canvas)); }, 150); });
+  }
+
+  /* =================== Página completa =================== */
+  function initSite() {
+    var canvas = document.getElementById('screen');
+    var player = document.getElementById('player');
+    var col = document.querySelector('.player-col');
+    var progress = document.getElementById('progress');
+    var fill = document.getElementById('fill');
+    var thumb = document.getElementById('thumb');
+    var marks = document.getElementById('marks');
+    var timeEl = document.getElementById('time');
+    var playBtn = document.getElementById('playBtn');
+    var playIcon = document.getElementById('playIcon');
+    var restartBtn = document.getElementById('restartBtn');
+    var bigPlay = document.getElementById('bigPlay');
+    var stageHit = document.getElementById('stageHit');
+    var badgeFmt = document.getElementById('badgeFmt');
+    var dlBtn = document.getElementById('dlBtn');
+    var dlLabel = document.getElementById('dlLabel');
+    var dlBar = document.getElementById('dlBar');
+    var dlHint = document.getElementById('dlHint');
+    var statusEl = document.getElementById('status');
+    var recBadge = document.getElementById('recBadge');
+    var recText = document.getElementById('recText');
+    var spotsEl = document.getElementById('spots');
+    var fmtBtns = document.querySelectorAll('[data-format]');
+    document.getElementById('year').textContent = String(new Date().getFullYear());
+
+    var recording = false, userPaused = !autoplay, autoPaused = false;
+    var ctrl = KM.mount(canvas, spotId, { format: format, loop: true, autoplay: autoplay, scale: fitScale(canvas) });
+    if (tParam !== null) ctrl.seek(tParam);
+
+    /* ---- Tarjetas de spots ---- */
+    Object.keys(SPOTS).forEach(function (id) {
+      var sp = SPOTS[id];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'spot-card';
+      b.dataset.spot = id;
+      b.setAttribute('aria-pressed', String(id === spotId));
+      b.innerHTML =
+        '<span class="thumb-wrap"><canvas width="216" height="216" aria-hidden="true"></canvas><span class="dur">' + Math.round(sp.duration) + ' s</span></span>' +
+        '<span><span class="kicker"></span><h3></h3><p></p></span>';
+      b.querySelector('.kicker').textContent = sp.short;
+      b.querySelector('h3').textContent = sp.title;
+      b.querySelector('p').textContent = sp.desc;
+      b.addEventListener('click', function () { selectSpot(id); });
+      spotsEl.appendChild(b);
+      KM.renderStill(b.querySelector('canvas'), id, sp.poster, { format: 'square', scale: 0.2 });
+    });
+
+    /* ---- Enlaces de WhatsApp ---- */
+    function updateWa() {
+      var msg = '¡Hola KODARA Labs! Quiero un video animado para mi negocio. Me gustó el estilo «' + SPOTS[spotId].title + '».';
+      var href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+      document.querySelectorAll('.js-wa').forEach(function (a) { a.href = href; });
+    }
+
+    /* ---- Formato de grabación disponible ---- */
+    function pickMime() {
+      if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
+      var list = ['video/mp4;codecs=avc1', 'video/mp4;codecs=avc1.640028', 'video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+      for (var i = 0; i < list.length; i++) { try { if (MediaRecorder.isTypeSupported(list[i])) return list[i]; } catch (e) { /* sigue */ } }
+      return '';
+    }
+    var canRecord = !!(canvas.captureStream && typeof MediaRecorder !== 'undefined');
+    var MIME = canRecord ? pickMime() : '';
+    var EXT = MIME.indexOf('video/mp4') === 0 ? 'mp4' : 'webm';
+
+    function updateMeta() {
+      var dims = format === 'square' ? '1080×1080' : '1080×1920';
+      badgeFmt.textContent = dims;
+      if (canRecord && MIME) dlHint.textContent = EXT.toUpperCase() + ' · ' + dims + ' · ' + Math.round(ctrl.duration) + ' s · se graba en tiempo real';
+      else dlHint.textContent = 'La descarga requiere Chrome, Edge o Firefox en computadora.';
+      progress.setAttribute('aria-valuemax', String(ctrl.duration));
+      marks.innerHTML = '';
+      SPOTS[spotId].scenes.forEach(function (sc, i) {
+        if (!i) return;
+        var m = document.createElement('i');
+        m.style.left = (sc.s / ctrl.duration * 100) + '%';
+        marks.appendChild(m);
+      });
+    }
+    function updateUrl() {
+      try {
+        var u = new URL(location.href);
+        u.searchParams.set('spot', spotId);
+        u.searchParams.set('format', format);
+        u.searchParams.delete('t');
+        history.replaceState(null, '', u.toString());
+      } catch (e) { /* file:// u otros contextos */ }
+    }
+
+    /* ---- Estado visual ---- */
+    function render(t) {
+      var d = ctrl.duration, p = clamp(t / d, 0, 1) * 100;
+      fill.style.width = p + '%';
+      thumb.style.left = p + '%';
+      timeEl.textContent = fmtTime(t) + ' / ' + fmtTime(d);
+      progress.setAttribute('aria-valuenow', t.toFixed(1));
+      progress.setAttribute('aria-valuetext', Math.round(t) + ' de ' + Math.round(d) + ' segundos');
+    }
+    function syncPlay() {
+      var on = ctrl.playing;
+      player.classList.toggle('is-playing', on);
+      playIcon.innerHTML = on ? ICON_PAUSE : ICON_PLAY;
+      playBtn.setAttribute('aria-label', on ? 'Pausar' : 'Reproducir');
+    }
+    ctrl.onTick(render);
+
+    function play() { userPaused = false; ctrl.play(); syncPlay(); }
+    function pause() { userPaused = true; ctrl.pause(); syncPlay(); }
+    function toggle() { if (recording) return; if (ctrl.playing) pause(); else play(); }
+
+    playBtn.addEventListener('click', toggle);
+    bigPlay.addEventListener('click', toggle);
+    stageHit.addEventListener('click', toggle);
+    restartBtn.addEventListener('click', function () { if (recording) return; ctrl.seek(0); play(); });
+
+    function selectSpot(id) {
+      if (recording || !SPOTS[id]) return;
+      spotId = id;
+      ctrl.setSpot(id);
+      spotsEl.querySelectorAll('.spot-card').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.spot === id)); });
+      updateMeta(); updateWa(); updateUrl(); setStatus('');
+      if (!userPaused || !ctrl.playing) play();
+    }
+    function setFormat(f) {
+      if (recording || f === format) return;
+      format = f;
+      root.classList.toggle('fmt-square', f === 'square');
+      fmtBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.format === f)); });
+      ctrl.setFormat(f);
+      requestAnimationFrame(function () { ctrl.setScale(fitScale(canvas)); });
+      updateMeta(); updateUrl();
+    }
+    fmtBtns.forEach(function (b) { b.addEventListener('click', function () { setFormat(b.dataset.format); }); });
+
+    /* ---- Barra de progreso (arrastrable) ---- */
+    var dragging = false, wasPlaying = false;
+    function seekFromEvent(e) {
+      var r = progress.getBoundingClientRect();
+      ctrl.seek(clamp((e.clientX - r.left) / r.width, 0, 1) * ctrl.duration);
+    }
+    progress.addEventListener('pointerdown', function (e) {
+      if (recording) return;
+      dragging = true; wasPlaying = ctrl.playing;
+      ctrl.pause(); syncPlay();
+      progress.classList.add('dragging');
+      try { progress.setPointerCapture(e.pointerId); } catch (err) { /* nada */ }
+      seekFromEvent(e);
+    });
+    progress.addEventListener('pointermove', function (e) { if (dragging) seekFromEvent(e); });
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      progress.classList.remove('dragging');
+      if (wasPlaying) { ctrl.play(); syncPlay(); }
+    }
+    progress.addEventListener('pointerup', endDrag);
+    progress.addEventListener('pointercancel', endDrag);
+    progress.addEventListener('keydown', function (e) {
+      if (recording) return;
+      var t = ctrl.time, k = e.key;
+      if (k === 'ArrowLeft' || k === 'ArrowDown') t -= 0.5;
+      else if (k === 'ArrowRight' || k === 'ArrowUp') t += 0.5;
+      else if (k === 'PageDown') t -= 2;
+      else if (k === 'PageUp') t += 2;
+      else if (k === 'Home') t = 0;
+      else if (k === 'End') t = ctrl.duration;
+      else return;
+      e.preventDefault();
+      ctrl.seek(t);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (recording || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      var tag = (e.target && e.target.tagName) || '';
+      if (/^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(tag) || e.target === progress) return;
+      if (e.key === ' ' || e.key === 'k' || e.key === 'K') { e.preventDefault(); toggle(); }
+    });
+
+    /* ---- Pausa automática fuera de pantalla ---- */
+    function autoPause(hidden) {
+      if (recording) return;
+      if (hidden && ctrl.playing) { ctrl.pause(); autoPaused = true; syncPlay(); }
+      else if (!hidden && autoPaused && !userPaused) { ctrl.play(); autoPaused = false; syncPlay(); }
+    }
+    document.addEventListener('visibilitychange', function () { autoPause(document.hidden); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { autoPause(!es[0].isIntersecting); }, { threshold: 0.1 }).observe(canvas);
+    }
+    if ('ResizeObserver' in window) {
+      var rt = 0;
+      new ResizeObserver(function () {
+        clearTimeout(rt);
+        rt = setTimeout(function () { if (!recording) ctrl.setScale(fitScale(canvas)); }, 120);
+      }).observe(canvas);
+    }
+
+    /* ---- Descarga: graba el canvas a resolución completa ---- */
+    function setStatus(msg, kind) {
+      statusEl.textContent = msg || '';
+      statusEl.className = 'status' + (kind ? ' ' + kind : '');
+    }
+    function lock(on) {
+      recording = on;
+      player.classList.toggle('is-recording', on);
+      col.classList.toggle('is-recording', on);
+      spotsEl.classList.toggle('is-recording', on);
+      document.querySelector('.studio').classList.toggle('is-recording', on);
+      dlBtn.disabled = on;
+      [playBtn, restartBtn, bigPlay, stageHit].concat([].slice.call(fmtBtns)).forEach(function (b) { b.disabled = on; });
+      spotsEl.querySelectorAll('button').forEach(function (b) { b.disabled = on; });
+      progress.setAttribute('aria-disabled', String(on));
+      recBadge.hidden = !on;
+      if (!on) { dlLabel.textContent = 'Descargar video'; dlBar.style.width = '0'; }
+    }
+    function recProgress(p) {
+      var pct = Math.round(clamp(p, 0, 1) * 100);
+      dlLabel.textContent = 'Grabando… ' + pct + '%';
+      recText.textContent = 'Grabando… ' + pct + '%';
+      dlBar.style.width = pct + '%';
+    }
+
+    dlBtn.addEventListener('click', function () { record(); });
+
+    function record() {
+      if (recording) return;
+      if (!canRecord || !MIME) {
+        setStatus('Tu navegador no permite grabar el video desde la página. Prueba con Chrome, Edge o Firefox en computadora, o pídenos el archivo por WhatsApp.', 'error');
+        return;
+      }
+      var stream = null, rec = null, chunks = [], offTick = null, offEnd = null;
+      var name = 'kodara-promo-' + spotId + '-' + format + '.' + EXT;
+      lock(true);
+      setStatus('Mantén esta pestaña abierta y visible mientras se graba (' + Math.round(ctrl.duration) + ' s).');
+      recProgress(0);
+      ctrl.pause();
+      ctrl.setScale(1);
+      ctrl.setLoop(false);
+      ctrl.seek(0);
+
+      function finish(errMsg) {
+        if (offTick) offTick();
+        if (offEnd) offEnd();
+        if (stream) stream.getTracks().forEach(function (tr) { tr.stop(); });
+        ctrl.setLoop(true);
+        ctrl.setScale(fitScale(canvas));
+        lock(false);
+        ctrl.seek(0);
+        if (errMsg) { setStatus(errMsg, 'error'); syncPlay(); return; }
+        if (!userPaused) ctrl.play();
+        syncPlay();
+      }
+
+      try {
+        stream = canvas.captureStream(30);
+        rec = new MediaRecorder(stream, { mimeType: MIME, videoBitsPerSecond: format === 'square' ? 8000000 : 12000000 });
+      } catch (e) {
+        finish('No se pudo iniciar la grabación en este navegador. Prueba con Chrome o Edge.');
+        return;
+      }
+      var failed = false;
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onerror = function () {
+        if (failed) return;
+        failed = true;
+        try { if (rec.state !== 'inactive') rec.stop(); } catch (err) { /* nada */ }
+        finish('Ocurrió un error al grabar. Inténtalo de nuevo.');
+      };
+      rec.onstop = function () {
+        if (failed) return;
+        var type = MIME.split(';')[0];
+        var blob = new Blob(chunks, { type: type });
+        if (!blob.size) { finish('La grabación quedó vacía. Inténtalo de nuevo con la pestaña visible.'); return; }
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = name; a.style.display = 'none';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+        finish('');
+        setStatus('¡Listo! Se descargó ' + name + (EXT === 'webm' ? ' (WebM: tu navegador no graba MP4; Instagram y TikTok lo aceptan, o conviértelo a MP4 si lo necesitas).' : '.'), 'ok');
+      };
+
+      offTick = ctrl.onTick(function (t) { recProgress(t / ctrl.duration); });
+      offEnd = ctrl.onEnd(function () {
+        recProgress(1);
+        // margen para que el último cuadro llegue al archivo
+        wait(300).then(function () { if (rec && rec.state !== 'inactive') rec.stop(); });
+      });
+      try { rec.start(500); } catch (e) { finish('No se pudo iniciar la grabación en este navegador.'); return; }
+      wait(150).then(function () { ctrl.seek(0); ctrl.play(); });
+    }
+
+    updateMeta(); updateWa(); render(ctrl.time);
+    if (format === 'square') { fmtBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.format === 'square')); }); }
+    KM.ready().then(syncPlay);
+    syncPlay();
+  }
+})();
+</script>
+</body>
+</html>

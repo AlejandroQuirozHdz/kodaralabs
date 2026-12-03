@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acción de Gracias · Familia Rivera Solís</title>
+<meta name="description" content="Te invitamos a una tarde para dar gracias. 25 de julio, 2:00 pm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Karla:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cielo-alto:#171c38;
+    --cielo-medio:#3a3460;
+    --horizonte:#b07a7d;
+    --durazno:#e8b88a;
+    --oro:#e9c87f;
+    --lavanda:#cfc6e8;
+    --blanco-suave:#f7f2ea;
+    --vidrio:rgba(255,255,255,.06);
+    --borde:rgba(233,200,127,.28);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Karla',sans-serif;
+    color:var(--blanco-suave);
+    background:linear-gradient(180deg,var(--cielo-alto) 0%,var(--cielo-medio) 42%,var(--horizonte) 78%,var(--durazno) 100%) fixed;
+    min-height:100vh;
+    overflow-x:hidden;
+    font-weight:300;
+    letter-spacing:.02em;
+  }
+  /* ---------- cielo ---------- */
+  #cielo{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .estrella{
+    position:absolute;border-radius:50%;
+    background:#fff;
+    animation:titilar var(--dur,4s) ease-in-out infinite alternate;
+    opacity:var(--op,.7);
+  }
+  @keyframes titilar{from{opacity:.15;transform:scale(.8)}to{opacity:var(--op,.8);transform:scale(1)}}
+  .luciernaga{
+    position:absolute;width:5px;height:5px;border-radius:50%;
+    background:radial-gradient(circle,#fff8e1 0%,var(--oro) 40%,transparent 70%);
+    animation:flotar var(--dur,18s) ease-in-out infinite alternate,
+              parpadear var(--blink,3.5s) ease-in-out infinite;
+    animation-delay:var(--delay,0s),var(--bdelay,0s);
+  }
+  @keyframes parpadear{
+    0%,100%{opacity:0;box-shadow:0 0 0 0 rgba(233,200,127,0)}
+    12%{opacity:1;box-shadow:0 0 12px 5px rgba(233,200,127,.65)}
+    45%{opacity:.85;box-shadow:0 0 14px 6px rgba(233,200,127,.55)}
+    70%{opacity:.15;box-shadow:0 0 4px 1px rgba(233,200,127,.15)}
+  }
+  @keyframes flotar{
+    from{transform:translate(0,0)}
+    to{transform:translate(var(--dx,40px),var(--dy,-60px))}
+  }
+  /* ---------- estrellas fugaces ---------- */
+  .fugaz{
+    position:absolute;width:130px;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(233,200,127,.5),transparent);
+    box-shadow:0 0 8px rgba(255,255,255,.6);
+    transform:rotate(var(--ang,-35deg));
+    animation:cruzar var(--dur,1.4s) ease-out forwards;
+    pointer-events:none;
+  }
+  @keyframes cruzar{
+    0%{opacity:0;translate:0 0}
+    8%{opacity:1}
+    100%{opacity:0;translate:var(--tx,-340px) var(--ty,240px)}
+  }
+  .destello{
+    position:fixed;width:10px;height:10px;border-radius:50%;z-index:2;
+    background:radial-gradient(circle,#fff 0%,var(--oro) 45%,transparent 70%);
+    box-shadow:0 0 18px 6px rgba(233,200,127,.55);
+    animation:brillar 1.1s ease-out forwards;pointer-events:none;
+  }
+  @keyframes brillar{
+    0%{opacity:1;transform:scale(.3)}
+    60%{opacity:.9;transform:scale(1.4)}
+    100%{opacity:0;transform:scale(.4) translateY(-26px)}
+  }
+  /* ---------- estructura ---------- */
+  main{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:0 1.4rem}
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100svh;display:flex;flex-direction:column;
+    justify-content:center;align-items:center;text-align:center;
+    padding:4rem 0 3rem;
+  }
+  .eyebrow{
+    font-size:clamp(1.05rem,3.5vw,1.4rem);letter-spacing:.32em;text-transform:uppercase;
+    color:var(--oro);margin-bottom:1.6rem;font-weight:600;
+    text-shadow:0 0 24px rgba(233,200,127,.35);
+    animation:aparecer 1.6s ease both;
+  }
+  h1{
+    font-family:'Cormorant Garamond',serif;font-weight:500;
+    font-size:clamp(2.6rem,9vw,4.6rem);line-height:1.08;
+    animation:aparecer 1.6s .25s ease both;
+  }
+  h1 em{font-style:italic;color:var(--lavanda)}
+  .hero p.sub{
+    margin-top:1.4rem;max-width:32ch;color:var(--lavanda);
+    font-size:1.02rem;line-height:1.7;
+    animation:aparecer 1.6s .5s ease both;
+  }
+  .fecha{
+    margin-top:2.4rem;display:flex;gap:1.2rem;align-items:center;
+    font-family:'Cormorant Garamond',serif;font-size:1.35rem;
+    animation:aparecer 1.6s .7s ease both;
+  }
+  .fecha .linea{width:46px;height:1px;background:var(--borde)}
+  .flecha{
+    margin-top:3.4rem;color:var(--lavanda);font-size:.8rem;letter-spacing:.3em;
+    text-transform:uppercase;opacity:.7;
+    animation:aparecer 1.6s 1s ease both, mecer 3s 2s ease-in-out infinite alternate;
+  }
+  @keyframes mecer{from{transform:translateY(0)}to{transform:translateY(8px)}}
+  @keyframes aparecer{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  /* ---------- cuenta regresiva ---------- */
+  .countdown{
+    display:flex;gap:.9rem;justify-content:center;margin-top:2.2rem;
+    animation:aparecer 1.6s .85s ease both;
+  }
+  .cd-box{
+    background:var(--vidrio);border:1px solid var(--borde);border-radius:14px;
+    padding:.8rem .9rem;min-width:72px;backdrop-filter:blur(6px);
+  }
+  .cd-num{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--oro)}
+  .cd-lbl{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--lavanda);margin-top:.2rem}
+  /* ---------- secciones ---------- */
+  section{padding:4.2rem 0}
+  .titulo-seccion{
+    font-family:'Cormorant Garamond',serif;font-weight:500;
+    font-size:clamp(1.7rem,5vw,2.3rem);text-align:center;margin-bottom:.6rem;
+  }
+  .nota-seccion{text-align:center;color:var(--lavanda);font-size:.95rem;margin-bottom:2.6rem;line-height:1.7}
+  /* ---------- motivos ---------- */
+  .motivo{
+    display:flex;gap:1.3rem;align-items:flex-start;
+    background:var(--vidrio);border:1px solid var(--borde);
+    border-radius:18px;padding:1.5rem 1.6rem;margin-bottom:1.2rem;
+    backdrop-filter:blur(8px);
+    opacity:0;transform:translateY(34px) scale(.96);
+    filter:blur(3px);
+    transition:opacity .9s ease,transform .9s ease,filter .9s ease;
+  }
+  .motivo.visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+  /* ---------- chispas de cuetes ---------- */
+  .chispa{
+    position:fixed;width:7px;height:7px;border-radius:50%;
+    pointer-events:none;z-index:4;
+    animation:explotar var(--cdur,1s) cubic-bezier(.2,.7,.4,1) forwards;
+  }
+  @keyframes explotar{
+    0%{opacity:1;transform:translate(0,0) scale(1.1)}
+    70%{opacity:.9}
+    100%{opacity:0;transform:translate(var(--ex,40px),var(--ey,-60px)) scale(.2)}
+  }
+  .motivo .icono{
+    flex:0 0 auto;width:52px;height:52px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 35% 35%,rgba(233,200,127,.35),rgba(233,200,127,.06));
+    border:1px solid var(--borde);font-size:1.4rem;
+    box-shadow:0 0 22px rgba(233,200,127,.18);
+  }
+  .motivo h3{
+    font-family:'Cormorant Garamond',serif;font-weight:600;
+    font-size:1.32rem;line-height:1.25;
+  }
+  .motivo p{color:var(--lavanda);font-size:.93rem;margin-top:.35rem;line-height:1.65}
+  .motivo .quien{color:var(--oro);font-weight:400}
+  /* ---------- detalles ---------- */
+  .tarjeta-detalle{
+    background:var(--vidrio);border:1px solid var(--borde);border-radius:20px;
+    padding:2.2rem 1.8rem;text-align:center;backdrop-filter:blur(8px);
+  }
+  .tarjeta-detalle .gran-fecha{
+    font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,7vw,2.8rem);
+    color:var(--oro);
+  }
+  .tarjeta-detalle .hora{font-size:1.05rem;color:var(--lavanda);margin-top:.4rem;letter-spacing:.08em}
+  .botones{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center;margin-top:1.8rem}
+  .btn{
+    display:inline-flex;align-items:center;gap:.55rem;
+    padding:.85rem 1.6rem;border-radius:999px;text-decoration:none;
+    font-size:.92rem;letter-spacing:.06em;font-weight:600;
+    transition:transform .25s ease,box-shadow .25s ease;
+    cursor:pointer;border:none;font-family:'Karla',sans-serif;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-oro{
+    background:linear-gradient(135deg,var(--oro),#d9a45e);color:#33271a;
+    box-shadow:0 6px 24px rgba(233,200,127,.3);
+  }
+  .btn-borde{
+    background:transparent;border:1px solid var(--borde);color:var(--blanco-suave);
+  }
+  /* ---------- despedida ---------- */
+  .despedida{
+    text-align:center;padding:3.5rem 0 5rem;
+  }
+  .despedida p{
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:clamp(1.6rem,6vw,2.2rem);line-height:1.55;
+    max-width:26ch;margin:0 auto;color:#2a2145;font-weight:500;
+  }
+  .despedida .firma{
+    margin-top:1.8rem;font-family:'Cormorant Garamond',serif;font-style:normal;
+    font-size:clamp(1.35rem,5vw,1.9rem);letter-spacing:.12em;text-transform:uppercase;
+    font-weight:600;color:#171c38;
+    text-shadow:0 1px 0 rgba(255,255,255,.35),0 0 26px rgba(255,255,255,.3);
+  }
+  /* ---------- música ---------- */
+  #btnMusica{
+    position:fixed;bottom:1.2rem;right:1.2rem;z-index:5;
+    width:52px;height:52px;border-radius:50%;
+    background:rgba(23,28,56,.7);border:1px solid var(--borde);
+    color:var(--oro);font-size:1.2rem;cursor:pointer;
+    backdrop-filter:blur(8px);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .25s ease;
+  }
+  #btnMusica:hover{transform:scale(1.08)}
+  #btnMusica.activo{box-shadow:0 0 18px rgba(233,200,127,.5)}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .motivo{opacity:1;transform:none;filter:none}
+  }
+  /* ---------- portada de bienvenida ---------- */
+  #portada{
+    position:fixed;inset:0;z-index:20;
+    background:linear-gradient(180deg,var(--cielo-alto) 0%,var(--cielo-medio) 60%,var(--horizonte) 100%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:2rem;cursor:pointer;
+    transition:opacity 1.2s ease,visibility 1.2s ease;
+  }
+  #portada.abierta{opacity:0;visibility:hidden;pointer-events:none}
+  #portada .sello{
+    width:92px;height:92px;border-radius:50%;
+    border:1px solid var(--borde);
+    background:radial-gradient(circle at 35% 35%,rgba(233,200,127,.4),rgba(233,200,127,.05));
+    display:flex;align-items:center;justify-content:center;font-size:2.6rem;
+    box-shadow:0 0 40px rgba(233,200,127,.35);
+    animation:latir 2.6s ease-in-out infinite;
+  }
+  @keyframes latir{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  #portada h2{
+    font-family:'Cormorant Garamond',serif;font-weight:500;
+    font-size:clamp(1.7rem,6.5vw,2.5rem);margin-top:1.8rem;line-height:1.2;
+  }
+  #portada .toca{
+    margin-top:2.2rem;font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--oro);animation:mecer 2.4s ease-in-out infinite alternate;
+  }
+</style>
+</head>
+<body>
+
+<div id="cielo"></div>
+
+<div id="portada" role="button" aria-label="Abrir la invitación">
+  <div class="sello">🌟</div>
+  <h2>Familia Rivera Solís<br><em style="font-style:italic;color:var(--lavanda)">te invita a celebrar</em></h2>
+  <div class="toca">Toca para abrir ✨</div>
+</div>
+
+<main>
+  <!-- HERO -->
+  <header class="hero">
+    <div class="eyebrow">Familia Rivera Solís</div>
+    <h1>Una tarde para<br><em>dar gracias</em></h1>
+    <p class="sub">Por los años cumplidos, las metas alcanzadas y los nuevos comienzos. Queremos celebrarlo contigo.</p>
+    <div class="fecha">
+      <span class="linea"></span>
+      <span>25 de julio · 2:00 pm</span>
+      <span class="linea"></span>
+    </div>
+    <div class="countdown" id="countdown">
+      <div class="cd-box"><div class="cd-num" id="cd-d">--</div><div class="cd-lbl">días</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-h">--</div><div class="cd-lbl">horas</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-m">--</div><div class="cd-lbl">min</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-s">--</div><div class="cd-lbl">seg</div></div>
+    </div>
+    <div class="flecha">desliza ↓</div>
+  </header>
+
+  <!-- MOTIVOS -->
+  <section>
+    <h2 class="titulo-seccion">Cuatro motivos, una misma gratitud</h2>
+    <p class="nota-seccion">Como estrellas que se juntan en el mismo cielo,<br>esta tarde reunimos cuatro razones para celebrar.</p>
+
+    <div class="motivo">
+      <div class="icono">🌟</div>
+      <div>
+        <h3>18 años y graduación</h3>
+        <p>Damos gracias por la vida de <span class="quien">Valeria Rivera Solís</span>, que hoy brilla más que nunca: cumple 18 años y celebra su graduación. Gracias por cada desvelo convertido en logro y cada sueño que no soltó. Que esta nueva etapa la encuentre volando alto, sabiendo que su familia siempre será el cielo que la sostiene.</p>
+      </div>
+    </div>
+
+    <div class="motivo">
+      <div class="icono">🕊️</div>
+      <div>
+        <h3>Un año más de vida</h3>
+        <p>Celebramos a <span class="quien">Lucía Solís Romero</span>, corazón de esta familia. Gracias por cada año de su vida, por sus manos que cuidan, sus consejos que guían y su amor que nos une. Hoy le devolvemos, aunque sea un poquito, de toda la luz que ella nos ha dado siempre.</p>
+      </div>
+    </div>
+
+    <div class="motivo">
+      <div class="icono">🎂</div>
+      <div>
+        <h3>Un año más de vida</h3>
+        <p>También festejamos a <span class="quien">Daniel Rivera Solís</span>, agradeciendo un año más de su vida. Por los caminos recorridos y los que vienen, por su esfuerzo constante y su corazón generoso. Que este nuevo año le traiga la cosecha de todo lo que ha sembrado con tanto empeño.</p>
+      </div>
+    </div>
+
+    <div class="motivo">
+      <div class="icono">🏡</div>
+      <div>
+        <h3>Un nuevo hogar</h3>
+        <p>Damos gracias por la casa de <span class="quien">Mateo Rivera Solís</span>. Porque un hogar no se construye solo con paredes y techo, sino con esfuerzo, sueños y amor. Que cada rincón guarde risas, que su mesa nunca falte quien la comparta, y que sus puertas estén siempre abiertas para la familia. Hoy celebramos que un sueño se volvió un lugar al cual llegar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETALLES -->
+  <section>
+    <h2 class="titulo-seccion">Cuándo y dónde</h2>
+    <p class="nota-seccion">Te esperamos con el corazón abierto.</p>
+    <div class="tarjeta-detalle">
+      <div class="gran-fecha">Viernes 25 de julio</div>
+      <div class="hora">2:00 de la tarde</div>
+      <div class="botones">
+        <a class="btn btn-oro" href="https://www.google.com/maps/dir/?api=1&destination=19.4326077,-99.133208" target="_blank" rel="noopener">📍 Cómo llegar</a>
+        <a class="btn btn-borde" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Acci%C3%B3n%20de%20Gracias%20%C2%B7%20Familia%20Rivera%20Sol%C3%ADs&dates=20260725T140000%2F20260725T200000&ctz=America%2FMexico_City&location=Fresa%2017%2C%20Granjas%20Familiares%2C%2055875%20Tepexpan%2C%20M%C3%A9x.&details=Celebraci%C3%B3n%3A%2018%20a%C3%B1os%20y%20graduaci%C3%B3n%20de%20Valeria%2C%20cumplea%C3%B1os%20de%20Lucía%20y%20Daniel%2C%20y%20la%20casa%20de%20Mateo." target="_blank" rel="noopener">🗓️ Google Calendar</a>
+        <a class="btn btn-borde" id="btnCalendario" href="#" download="invitacion-25-julio.ics">📲 Calendario del teléfono</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIRMAR ASISTENCIA -->
+  <section>
+    <h2 class="titulo-seccion">Confírmanos tu asistencia</h2>
+    <p class="nota-seccion">Tu presencia hace la diferencia. Confirmar nos ayuda<br>a preparar cada detalle y brindarte la mejor atención.</p>
+    <div style="text-align:center">
+      <a class="btn btn-oro" id="btnWhats"
+         href="https://wa.me/525653491725?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20a%20la%20celebraci%C3%B3n%20del%2025%20de%20julio.%20%F0%9F%8C%9F"
+         target="_blank" rel="noopener"
+         style="font-size:1rem;padding:1rem 2rem">💬 Confirmar por WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- DESPEDIDA -->
+  <section class="despedida">
+    <p>"La gratitud convierte lo que tenemos en suficiente, y lo compartido en inolvidable."</p>
+    <div class="firma">Con cariño · Familia Rivera Solís</div>
+  </section>
+</main>
+
+<button id="btnMusica" title="Música suave de fondo" aria-label="Activar música de fondo">♪</button>
+
+<script>
+/* ---------- cielo: estrellas y luciérnagas ---------- */
+(function(){
+  const cielo = document.getElementById('cielo');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nEstrellas = 90;
+  for(let i=0;i<nEstrellas;i++){
+    const e=document.createElement('div');
+    e.className='estrella';
+    const s=Math.random()*2.2+.8;
+    e.style.width=e.style.height=s+'px';
+    e.style.left=Math.random()*100+'%';
+    e.style.top=Math.random()*70+'%';
+    e.style.setProperty('--dur',(Math.random()*4+2.5)+'s');
+    e.style.setProperty('--op',(Math.random()*.55+.35));
+    e.style.animationDelay=(Math.random()*5)+'s';
+    cielo.appendChild(e);
+  }
+  if(!reduce){
+    for(let i=0;i<22;i++){
+      const f=document.createElement('div');
+      f.className='luciernaga';
+      f.style.left=Math.random()*100+'%';
+      f.style.top=(38+Math.random()*58)+'%';
+      f.style.setProperty('--dur',(Math.random()*14+12)+'s');
+      f.style.setProperty('--dx',(Math.random()*140-70)+'px');
+      f.style.setProperty('--dy',(Math.random()*-160-30)+'px');
+      f.style.setProperty('--delay',(Math.random()*8)+'s');
+      f.style.setProperty('--blink',(2.2+Math.random()*3.5)+'s');
+      f.style.setProperty('--bdelay',(Math.random()*4)+'s');
+      cielo.appendChild(f);
+    }
+  }
+})();
+
+/* ---------- estrellas fugaces automáticas e interactivas ---------- */
+(function(){
+  const cielo=document.getElementById('cielo');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) return;
+  function lanzarFugaz(x,y){
+    const f=document.createElement('div');
+    f.className='fugaz';
+    const izq = x!==undefined ? x : (15+Math.random()*75);
+    const top = y!==undefined ? y : (Math.random()*45);
+    f.style.left=izq+'%';
+    f.style.top=top+'%';
+    const ang=-(25+Math.random()*20);
+    f.style.setProperty('--ang',ang+'deg');
+    f.style.setProperty('--tx',-(220+Math.random()*260)+'px');
+    f.style.setProperty('--ty',(150+Math.random()*180)+'px');
+    f.style.setProperty('--dur',(1+Math.random()*.9)+'s');
+    cielo.appendChild(f);
+    setTimeout(()=>f.remove(),2200);
+  }
+  /* fugaces automáticas cada pocos segundos */
+  (function programar(){
+    lanzarFugaz();
+    if(Math.random()<.4) setTimeout(()=>lanzarFugaz(),500+Math.random()*700);
+    setTimeout(programar,2800+Math.random()*3500);
+  })();
+  /* interactivo: al tocar/clic aparece un destello y una fugaz cercana */
+  document.addEventListener('pointerdown',e=>{
+    if(e.target.closest('a,button')) return;
+    const d=document.createElement('div');
+    d.className='destello';
+    d.style.left=(e.clientX-5)+'px';
+    d.style.top=(e.clientY-5)+'px';
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(),1200);
+    lanzarFugaz((e.clientX/innerWidth)*100,(e.clientY/innerHeight)*70);
+  });
+})();
+
+/* ---------- tarjetas: aparecen con cuetes y desaparecen elegante al pasar ---------- */
+(function(){
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const colores=['#e9c87f','#ffefc9','#cfc6e8','#ffffff','#f0a8a0'];
+  const ultimoCuete=new WeakMap();
+  function cuetes(el){
+    if(reduce) return;
+    const ahora=Date.now();
+    if(ahora-(ultimoCuete.get(el)||0)<2500) return; /* no repetir muy seguido */
+    ultimoCuete.set(el,ahora);
+    const r=el.getBoundingClientRect();
+    const cx=r.left+44, cy=r.top+44; /* explota desde el ícono de la tarjeta */
+    const n=16;
+    for(let i=0;i<n;i++){
+      const c=document.createElement('div');
+      c.className='chispa';
+      c.style.left=cx+'px';
+      c.style.top=cy+'px';
+      c.style.background=colores[i%colores.length];
+      c.style.boxShadow='0 0 8px 2px '+colores[i%colores.length];
+      const ang=(i/n)*Math.PI*2+Math.random()*.5;
+      const dist=46+Math.random()*60;
+      c.style.setProperty('--ex',Math.cos(ang)*dist+'px');
+      c.style.setProperty('--ey',(Math.sin(ang)*dist-22)+'px');
+      c.style.setProperty('--cdur',(.8+Math.random()*.6)+'s');
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(),1600);
+    }
+  }
+  const obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        cuetes(e.target);
+      }else{
+        e.target.classList.remove('visible'); /* se desvanece elegante al salir */
+      }
+    });
+  },{threshold:.3,rootMargin:'-4% 0px -4% 0px'});
+  document.querySelectorAll('.motivo').forEach(m=>obs.observe(m));
+})();
+
+/* ---------- cuenta regresiva ---------- */
+(function(){
+  const objetivo=new Date('2026-07-25T14:00:00-06:00').getTime();
+  const d=document.getElementById('cd-d'),h=document.getElementById('cd-h'),
+        m=document.getElementById('cd-m'),s=document.getElementById('cd-s');
+  function tick(){
+    const diff=objetivo-Date.now();
+    if(diff<=0){
+      document.getElementById('countdown').innerHTML=
+        '<div class="cd-box" style="min-width:auto;padding:.8rem 1.4rem"><div class="cd-num" style="font-size:1.2rem">¡Hoy es el gran día! 🎉</div></div>';
+      return;
+    }
+    d.textContent=Math.floor(diff/86400000);
+    h.textContent=String(Math.floor(diff/3600000)%24).padStart(2,'0');
+    m.textContent=String(Math.floor(diff/60000)%60).padStart(2,'0');
+    s.textContent=String(Math.floor(diff/1000)%60).padStart(2,'0');
+    setTimeout(tick,1000);
+  }
+  tick();
+})();
+
+/* ---------- archivo .ics para calendario ---------- */
+(function(){
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Invitacion//ES','BEGIN:VEVENT',
+    'DTSTART;TZID=America/Mexico_City:20260725T140000',
+    'DTEND;TZID=America/Mexico_City:20260725T200000',
+    'SUMMARY:Acción de Gracias · Familia Rivera Solís',
+    'DESCRIPTION:Celebración: 18 años y graduación de Valeria\\, cumpleaños de Lucía y Daniel\\, y la casa de Mateo.',
+    'LOCATION:Fresa 17\\, Granjas Familiares\\, 55875 Tepexpan\\, Méx.',
+    'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const blob=new Blob([ics],{type:'text/calendar'});
+  document.getElementById('btnCalendario').href=URL.createObjectURL(blob);
+})();
+
+/* ---------- música de fondo: himno luminoso de acción de gracias ----------
+   Melodía original con aire de himno cristiano alegre y reverente:
+   campanas brillantes que cantan la melodía, un órgano cálido de fondo
+   y un coro muy tenue tipo "aaah". Compuesta para esta invitación.
+   Si existe un archivo "musica.mp3" junto a este index.html, ese tiene prioridad. */
+(function(){
+  const btn=document.getElementById('btnMusica');
+  let audio=null,activo=false;
+  let ctx=null,master=null,sonando=false,usandoInstrumental=false;
+  let timerAcorde=null,timerNota=null;
+
+  /* ---- Himno luminoso original en Sol mayor ----
+     Progresión gozosa: Sol → Do → Re → Sol  (I – IV – V – I, la cadencia del júbilo)
+     La melodía sube con esperanza, como un canto de gratitud que se eleva. */
+  const BEAT=.62;                /* paso animado pero sereno */
+  const COMPAS=8*BEAT;
+  const N={D4:293.66,E4:329.63,G4:392.00,A4:440.00,B4:493.88,C5:523.25,D5:587.33,E5:659.25,
+           Fs5:739.99,G5:783.99,A5:880.00,B5:987.77,D6:1174.66};
+  const progresion=[
+    /* Sol mayor */
+    {bajo:49.00, pad:[196.00,246.94,293.66,392.00],
+     frase:[[N.G4,2],[N.B4,1],[N.D5,1],[N.G5,2],[N.D5,1],[N.B4,1]]},
+    /* Do mayor */
+    {bajo:65.41, pad:[261.63,329.63,392.00,523.25],
+     frase:[[N.C5,2],[N.E5,1],[N.G5,1],[N.E5,2],[N.C5,2]]},
+    /* Re mayor */
+    {bajo:73.42, pad:[293.66,369.99,440.00,587.33],
+     frase:[[N.D5,2],[N.Fs5,1],[N.A5,1],[N.Fs5,2],[N.D5,2]]},
+    /* Sol mayor (resolución gozosa, sube al agudo) */
+    {bajo:49.00, pad:[196.00,293.66,392.00,493.88],
+     frase:[[N.B4,1],[N.D5,1],[N.G5,2],[N.B5,1],[N.A5,1],[N.G5,2]]}
+  ];
+  let idx=0;
+
+  function pad(frecuencias,dur,t0){
+    /* órgano cálido: ondas con cuerpo, ataque y salida amplios y luminosos */
+    frecuencias.forEach((f,i)=>{
+      [0,-3,3].forEach(det=>{
+        const o=ctx.createOscillator(),g=ctx.createGain(),lp=ctx.createBiquadFilter();
+        o.type=(i<2?'sawtooth':'triangle'); o.frequency.value=f; o.detune.value=det;
+        lp.type='lowpass'; lp.frequency.value=1400;
+        const v=.020/(i+1);
+        g.gain.setValueAtTime(0,t0);
+        g.gain.linearRampToValueAtTime(v,t0+1.6);
+        g.gain.setValueAtTime(v,t0+dur-1.8);
+        g.gain.linearRampToValueAtTime(0,t0+dur);
+        o.connect(lp); lp.connect(g); g.connect(master);
+        o.start(t0); o.stop(t0+dur+.1);
+      });
+    });
+  }
+  function bajo(f,dur,t0){
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type='sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(0,t0);
+    g.gain.linearRampToValueAtTime(.05,t0+1.4);
+    g.gain.setValueAtTime(.05,t0+dur-1.8);
+    g.gain.linearRampToValueAtTime(0,t0+dur);
+    o.connect(g); g.connect(master);
+    o.start(t0); o.stop(t0+dur+.1);
+  }
+  function coro(frecuencias,dur,t0){
+    /* coro muy tenue tipo "aah": da el aire celestial sin opacar la melodía */
+    frecuencias.slice(0,3).forEach((f,i)=>{
+      const o=ctx.createOscillator(),g=ctx.createGain(),bp=ctx.createBiquadFilter();
+      o.type='sawtooth'; o.frequency.value=f*2;
+      bp.type='bandpass'; bp.frequency.value=900; bp.Q.value=2.5; /* formante vocal */
+      const v=.008/(i+1);
+      g.gain.setValueAtTime(0,t0);
+      g.gain.linearRampToValueAtTime(v,t0+2.2);
+      g.gain.setValueAtTime(v,t0+dur-2.2);
+      g.gain.linearRampToValueAtTime(0,t0+dur);
+      o.connect(bp); bp.connect(g); g.connect(master);
+      o.start(t0); o.stop(t0+dur+.1);
+    });
+  }
+  function campana(f,t0,fuerza){
+    /* campana/carillón luminoso: brillo radiante con armónicos, caída larga */
+    const parciales=[[1,1],[2,.4],[3,.18],[4.2,.08]];
+    parciales.forEach(([mult,amp])=>{
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.type='sine'; o.frequency.value=f*mult;
+      g.gain.setValueAtTime(0,t0);
+      g.gain.linearRampToValueAtTime(fuerza*amp,t0+.012);
+      g.gain.exponentialRampToValueAtTime(.0001,t0+2.4);
+      o.connect(g); g.connect(master);
+      o.start(t0); o.stop(t0+2.6);
+    });
+  }
+  function cicloAcordes(){
+    if(!sonando) return;
+    const ac=progresion[idx%progresion.length]; idx++;
+    const t0=ctx.currentTime+.05;
+    pad(ac.pad,COMPAS,t0);
+    bajo(ac.bajo,COMPAS,t0);
+    coro(ac.pad,COMPAS,t0);
+    /* la melodía del himno, campana por campana */
+    let beat=0;
+    ac.frase.forEach(([f,b])=>{
+      campana(f,t0+beat*BEAT,.07);
+      beat+=b;
+    });
+    timerAcorde=setTimeout(cicloAcordes,COMPAS*1000-250);
+  }
+  function instrumental(){
+    usandoInstrumental=true;
+    if(!ctx){
+      ctx=new (window.AudioContext||window.webkitAudioContext)();
+      master=ctx.createGain(); master.gain.value=.9; master.connect(ctx.destination);
+    }
+    ctx.resume();
+    if(!sonando){ sonando=true; cicloAcordes(); }
+  }
+  function marcarActivo(){ btn.classList.add('activo'); activo=true; }
+  function iniciar(){
+    if(activo) return;
+    /* desbloquear el motor de audio DENTRO del toque: requisito de iOS/Android */
+    if(!ctx){
+      ctx=new (window.AudioContext||window.webkitAudioContext)();
+      master=ctx.createGain(); master.gain.value=.9; master.connect(ctx.destination);
+    }
+    ctx.resume();
+    if(!audio && !usandoInstrumental){
+      audio=new Audio('musica.mp3');
+      audio.loop=true; audio.volume=.45;
+      audio.play().then(marcarActivo).catch(()=>{ audio=null; instrumental(); marcarActivo(); });
+    }else if(audio){
+      audio.play().then(marcarActivo).catch(()=>{});
+    }else{
+      instrumental(); marcarActivo();
+    }
+  }
+  btn.addEventListener('click',()=>{
+    if(!activo){ iniciar(); }
+    else{
+      if(audio) audio.pause();
+      if(usandoInstrumental){
+        sonando=false; clearTimeout(timerAcorde); clearTimeout(timerNota); ctx.suspend();
+      }
+      btn.classList.remove('activo');
+      activo=false;
+    }
+  });
+  /* portada de bienvenida: el toque del invitado habilita el audio en cualquier teléfono */
+  const portada=document.getElementById('portada');
+  portada.addEventListener('pointerdown',()=>{
+    iniciar();                       /* arranca dentro del gesto: válido en iOS y Android */
+    portada.classList.add('abierta');
+    setTimeout(()=>portada.remove(),1400);
+  },{once:true});
+  /* respaldo: si el navegador permite autoplay directo, intentarlo de una vez */
+  window.addEventListener('load',()=>{
+    if(!audio && !usandoInstrumental){
+      audio=new Audio('musica.mp3');
+      audio.loop=true; audio.volume=.45;
+      audio.play().then(marcarActivo).catch(()=>{ audio=null; });
+    }
+  });
+})();
+</script>
+<script src="../demos/demo-badge.js"></script>
+</body>
+</html>

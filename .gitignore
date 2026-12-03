@@ -1,0 +1,8 @@
+# Archivos del sistema
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# Temporales
+_preview.html
+*.tmp

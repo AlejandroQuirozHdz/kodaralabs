@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KODARA Labs · Ingeniería digital a la medida</title>
+  <meta name="description" content="KODARA Labs: más de 9 años creando páginas web, sistemas web, invitaciones digitales dinámicas y software a la medida para negocios y eventos." />
+  <meta name="theme-color" content="#070A1A" />
+  <meta property="og:title" content="KODARA Labs · Ingeniería digital a la medida" />
+  <meta property="og:description" content="Páginas web, sistemas, invitaciones digitales y software a la medida. +9 años de experiencia." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://kodaralabs.github.io/redes-sociales/png/01-marca.png" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/pro.css" />
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <img src="assets/logo-mark.svg" alt="" width="72" height="72" class="preloader__logo" />
+      <div class="preloader__word">KODARA<span>LABS</span></div>
+      <div class="preloader__bar"><span></span></div>
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span><span class="cursor__label">Ver</span></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#inicio" class="brand" aria-label="KODARA Labs, inicio">
+        <img class="brand__mark" src="assets/logo-mark.svg" alt="" width="36" height="36" />
+        <span class="brand__name">KODARA<small>LABS</small></span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#portafolio">Portafolio</a>
+        <a href="#trabajos">Trabajos</a>
+        <a href="#videos">Videos</a>
+        <a href="#calidad">Calidad</a>
+        <a href="#planes">Planes</a>
+        <a href="#contacto" class="btn btn--sm btn--primary">Cotiza gratis</a>
+      </nav>
+      <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <canvas id="particles" aria-hidden="true"></canvas>
+      <div class="orb orb--1" aria-hidden="true"></div>
+      <div class="orb orb--2" aria-hidden="true"></div>
+      <div class="grid-bg" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <span class="pill reveal"><span class="pill__dot"></span> +9 años de experiencia creando soluciones digitales</span>
+          <h1 class="hero__title reveal">
+            Creamos <span class="typed-wrap"><span class="typed gradient-text" id="typed">páginas web</span><span class="caret" aria-hidden="true"></span></span><br />
+            que hacen crecer tu negocio.
+          </h1>
+          <p class="hero__lead reveal">
+            Diseño, desarrollo e ingeniería de software a la medida: sitios que venden, sistemas que ordenan tu operación e invitaciones digitales que emocionan.
+          </p>
+          <div class="hero__ctas reveal">
+            <a href="#contacto" class="btn btn--primary btn--lg magnetic">Quiero mi proyecto <span aria-hidden="true">→</span></a>
+            <a href="#servicios" class="btn btn--ghost btn--lg">Ver servicios</a>
+          </div>
+          <ul class="hero__trust reveal">
+            <li><span>✓</span> 100% responsivo</li>
+            <li><span>✓</span> Código a la medida</li>
+            <li><span>✓</span> Soporte cercano</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal" aria-hidden="true">
+          <div class="window tilt">
+            <div class="window__bar"><i></i><i></i><i></i><span>kodara.app/proyecto.js</span></div>
+            <pre class="code" id="codeType"></pre>
+          </div>
+          <div class="float-card float-card--a">
+            <div class="fc__icon">🛒</div>
+            <div><strong>Nuevo pedido</strong><small>tienda en línea</small></div>
+          </div>
+          <div class="float-card float-card--b">
+            <div class="fc__icon">💍</div>
+            <div><strong>Invitación</strong><small>142 confirmados</small></div>
+          </div>
+          <div class="float-card float-card--c">
+            <div class="fc__dot"></div><small>Deploy exitoso · 0.8s</small>
+          </div>
+        </div>
+      </div>
+
+      <a href="#servicios" class="scroll-hint" aria-label="Bajar a servicios"><span></span></a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-label="Tecnologías">
+      <div class="marquee__track">
+        <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Node.js</span><span>PHP</span><span>Laravel</span><span>Python</span><span>MySQL</span><span>PostgreSQL</span><span>Firebase</span><span>APIs REST</span><span>WordPress</span><span>Git</span>
+        <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Node.js</span><span>PHP</span><span>Laravel</span><span>Python</span><span>MySQL</span><span>PostgreSQL</span><span>Firebase</span><span>APIs REST</span><span>WordPress</span><span>Git</span>
+      </div>
+    </div>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats container">
+      <div class="stat reveal"><strong><span class="count" data-to="9">0</span>+</strong><small>años de experiencia</small></div>
+      <div class="stat reveal"><strong><span class="count" data-to="6">0</span></strong><small>áreas de especialidad</small></div>
+      <div class="stat reveal"><strong><span class="count" data-to="100">0</span>%</strong><small>diseño responsivo</small></div>
+      <div class="stat reveal"><strong><span class="count" data-to="24">0</span>h</strong><small>tiempo de respuesta</small></div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section" id="servicios">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Servicios</span>
+          <h2>Todo lo digital que tu negocio necesita, <span class="gradient-text">en un solo lugar.</span></h2>
+          <p>Desde tu primera página hasta el sistema que mueve tu operación diaria.</p>
+        </header>
+
+        <div class="services">
+          <article class="card service reveal">
+            <div class="service__icon">
+              <svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="15" rx="2.5"/><path d="M2.5 8.5h19M6 6.3h.01M8.5 6.3h.01"/></svg>
+            </div>
+            <h3>Páginas web</h3>
+            <p>Landing pages, sitios corporativos y tiendas en línea rápidas, modernas y optimizadas para Google.</p>
+            <ul>
+              <li>Diseño único y responsivo</li>
+              <li>SEO y velocidad de carga</li>
+              <li>Integración con WhatsApp y redes</li>
+            </ul>
+            <a href="#contacto" data-service="Página web" class="service__link">Cotizar página web →</a>
+          </article>
+
+          <article class="card service reveal">
+            <div class="service__icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.5"/><rect x="13.5" y="11" width="7.5" height="10" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/></svg>
+            </div>
+            <h3>Sistemas web</h3>
+            <p>Administrativos, inventarios, punto de venta, CRMs y paneles con reportes en tiempo real.</p>
+            <ul>
+              <li>Usuarios, roles y permisos</li>
+              <li>Reportes y gráficas</li>
+              <li>Acceso desde cualquier dispositivo</li>
+            </ul>
+            <a href="#contacto" data-service="Sistema web" class="service__link">Cotizar sistema →</a>
+          </article>
+
+          <article class="card service service--featured reveal">
+            <span class="badge">Más pedido</span>
+            <div class="service__icon">
+              <svg viewBox="0 0 24 24"><path d="M3 8.5 12 14l9-5.5"/><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M12 3.2c-.9-1-2.6-.6-2.6.8 0 1.2 2.6 2.6 2.6 2.6s2.6-1.4 2.6-2.6c0-1.4-1.7-1.8-2.6-.8Z"/></svg>
+            </div>
+            <h3>Invitaciones digitales</h3>
+            <p>Invitaciones dinámicas para bodas, XV años, bautizos y eventos corporativos que tus invitados no olvidarán.</p>
+            <ul>
+              <li>Música, galería y cuenta regresiva</li>
+              <li>Mapa y confirmación por WhatsApp</li>
+              <li>Lista de invitados y pases</li>
+            </ul>
+            <a href="#invitaciones" class="service__link">Ver demo en vivo →</a>
+          </article>
+
+          <article class="card service reveal">
+            <div class="service__icon">
+              <svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></svg>
+            </div>
+            <h3>Software a la medida</h3>
+            <p>Automatizamos procesos, integramos tus herramientas y creamos aplicaciones hechas exactamente para ti.</p>
+            <ul>
+              <li>Automatización de tareas</li>
+              <li>Integraciones y APIs</li>
+              <li>Escalable y mantenible</li>
+            </ul>
+            <a href="#contacto" data-service="Software a la medida" class="service__link">Cotizar software →</a>
+          </article>
+
+          <article class="card service service--video reveal">
+            <span class="badge badge--new">Nuevo</span>
+            <div class="service__icon">
+              <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="14" height="14" rx="2.5"/><path d="m16.5 10 5-3v10l-5-3"/><path d="m8 9.5 4 2.5-4 2.5z"/></svg>
+            </div>
+            <h3>Videos publicitarios animados</h3>
+            <p>Animaciones llamativas para Reels, TikTok, estados de WhatsApp y anuncios: tu marca en movimiento.</p>
+            <ul>
+              <li>Formatos vertical y cuadrado</li>
+              <li>Motion graphics y tipografía animada</li>
+              <li>Listos para publicar o pautar</li>
+            </ul>
+            <a href="#videos" class="service__link">Ver videos de ejemplo →</a>
+          </article>
+
+          <article class="card service service--cine reveal">
+            <div class="service__icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v5M15 4v5"/><path d="m10 13 4 2.5-4 2.5z"/></svg>
+            </div>
+            <h3>Micrositios de estreno y eventos</h3>
+            <p>Páginas temáticas para lanzamientos, cortometrajes, graduaciones y eventos especiales, con video integrado.</p>
+            <ul>
+              <li>Diseño temático e inmersivo</li>
+              <li>Video, galería y programa</li>
+              <li>Ideal para escuelas y marcas</li>
+            </ul>
+            <a href="#trabajos" class="service__link">Ver proyecto real →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PORTFOLIO (DEMOS EN VIVO) ============ -->
+    <section class="section portfolio" id="portafolio">
+      <div class="orb orb--4" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Portafolio en vivo</span>
+          <h2>No te lo contamos, <span class="gradient-text">pruébalo tú.</span></h2>
+          <p>Estas demos son reales: tócalas, navega en ellas y ábrelas en tu celular. Así de bien se verá tu proyecto en cualquier dispositivo.</p>
+        </header>
+
+        <div class="pf-tabs reveal" role="tablist" aria-label="Demos">
+          <button class="pf-tab is-active" role="tab" aria-selected="true" data-demo="restaurante">
+            <span class="pf-tab__icon">🔥</span><span><b>Restaurante</b><small>Landing publicitaria</small></span>
+          </button>
+          <button class="pf-tab" role="tab" aria-selected="false" data-demo="pos">
+            <span class="pf-tab__icon">🧾</span><span><b>Punto de venta</b><small>Sistema web</small></span>
+          </button>
+          <button class="pf-tab" role="tab" aria-selected="false" data-demo="invitacion">
+            <span class="pf-tab__icon">💍</span><span><b>Invitación</b><small>Boda premium</small></span>
+          </button>
+          <button class="pf-tab" role="tab" aria-selected="false" data-demo="tienda">
+            <span class="pf-tab__icon">🛍️</span><span><b>Tienda en línea</b><small>E-commerce</small></span>
+          </button>
+          <span class="pf-tabs__glider" aria-hidden="true"></span>
+        </div>
+
+        <div class="pf">
+          <div class="pf__info reveal">
+            <span class="pf__tag" id="pfTag">Landing publicitaria</span>
+            <h3 class="pf__title" id="pfTitle">Brasa &amp; Leña</h3>
+            <p class="pf__desc" id="pfDesc"></p>
+            <ul class="pf__feats" id="pfFeats"></ul>
+
+            <div class="pf__views" role="group" aria-label="Vista de dispositivo">
+              <button class="pf__view is-active" data-view="both" aria-pressed="true">
+                <svg viewBox="0 0 24 24"><rect x="2" y="4" width="15" height="11" rx="1.5"/><rect x="15" y="9" width="7" height="12" rx="1.5"/></svg>Ambos
+              </button>
+              <button class="pf__view" data-view="desktop" aria-pressed="false">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M1 20h22"/></svg>Escritorio
+              </button>
+              <button class="pf__view" data-view="mobile" aria-pressed="false">
+                <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Celular
+              </button>
+            </div>
+
+            <div class="pf__actions">
+              <a class="btn btn--primary" id="pfOpen" href="demos/restaurante.html" target="_blank" rel="noopener">Abrir demo completo <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--ghost" id="pfWant" href="#contacto" data-service="Página web">Quiero uno así</a>
+            </div>
+          </div>
+
+          <div class="pf__stage reveal" id="pfStage" data-view="both">
+            <div class="laptop">
+              <div class="laptop__lid">
+                <span class="laptop__cam"></span>
+                <div class="screen" data-w="1280" data-h="800">
+                  <iframe title="Demo en escritorio" tabindex="-1" loading="lazy"></iframe>
+                  <div class="screen__loader"><span></span></div>
+                </div>
+              </div>
+              <div class="laptop__base"><span></span></div>
+            </div>
+            <div class="mphone">
+              <span class="mphone__island"></span>
+              <div class="screen" data-w="390" data-h="844">
+                <iframe title="Demo en celular" tabindex="-1" loading="lazy"></iframe>
+                <div class="screen__loader"><span></span></div>
+              </div>
+            </div>
+            <p class="pf__hint"><span>👆</span> Interactúa directamente con la pantalla</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRABAJOS REALES ============ -->
+    <section class="section section--alt works" id="trabajos">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Proyectos reales</span>
+          <h2>Trabajos que ya están <span class="gradient-text">emocionando a la gente.</span></h2>
+          <p>Algunos proyectos que ya entregamos. Por privacidad de nuestros clientes, cambiamos nombres, fotos y datos personales.</p>
+        </header>
+
+        <div class="works__grid">
+          <article class="card work reveal">
+            <div class="work__media work__media--phone">
+              <div class="phone-frame">
+                <span class="phone-frame__island"></span>
+                <div class="screen screen--auto" data-w="390" data-h="844">
+                  <iframe data-src="trabajos/boda.html" title="Invitación de boda" tabindex="-1"></iframe>
+                  <div class="screen__loader"><span></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="work__body">
+              <span class="work__tag">Invitación digital · Boda</span>
+              <h3>Boda con estilo botánico</h3>
+              <p>Portada con monograma, cuenta regresiva, ubicaciones, música original, palomas, confeti y botón para compartir por cualquier red.</p>
+              <div class="work__chips"><span>Música original</span><span>Animaciones</span><span>Compartir</span></div>
+              <a class="btn btn--ghost btn--sm" href="trabajos/boda.html" target="_blank" rel="noopener" data-cursor="Abrir">Ver invitación ↗</a>
+            </div>
+          </article>
+
+          <article class="card work reveal">
+            <div class="work__media work__media--phone">
+              <div class="phone-frame">
+                <span class="phone-frame__island"></span>
+                <div class="screen screen--auto" data-w="390" data-h="844">
+                  <iframe data-src="trabajos/celebracion.html" title="Invitación de celebración familiar" tabindex="-1"></iframe>
+                  <div class="screen__loader"><span></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="work__body">
+              <span class="work__tag">Invitación digital · Celebración</span>
+              <h3>Noche de estrellas en familia</h3>
+              <p>Cielo nocturno con estrellas fugaces interactivas y luciérnagas, cuatro motivos para celebrar, calendario y confirmación por WhatsApp.</p>
+              <div class="work__chips"><span>Cielo interactivo</span><span>Calendario</span><span>WhatsApp</span></div>
+              <a class="btn btn--ghost btn--sm" href="trabajos/celebracion.html" target="_blank" rel="noopener" data-cursor="Abrir">Ver invitación ↗</a>
+            </div>
+          </article>
+
+          <article class="card work work--wide reveal">
+            <div class="work__media">
+              <div class="window work__window">
+                <div class="window__bar"><i></i><i></i><i></i><span>estreno · función única</span></div>
+                <img src="assets/trabajos/cineteca.jpg" alt="Micrositio de estreno con marquesina de cine iluminada" loading="lazy" width="1254" height="700" />
+                <span class="work__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              </div>
+            </div>
+            <div class="work__body">
+              <span class="work__tag">Micrositio + cortometraje animado</span>
+              <h3>Cineteca: noche de estreno</h3>
+              <p>Un sitio con alma de cine clásico para presentar un cortometraje animado: marquesina con luces, boleto de entrada, programa de la función, frases destacadas y el video integrado.</p>
+              <div class="work__chips"><span>Video animado</span><span>Marquesina con luces</span><span>Boleto interactivo</span></div>
+              <a class="btn btn--primary btn--sm" href="#contacto" data-service="Micrositio de evento">Quiero algo así</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VIDEOS ============ -->
+    <section class="section videos" id="videos">
+      <div class="orb orb--5" aria-hidden="true"></div>
+      <div class="container videos__inner">
+        <div class="videos__copy reveal">
+          <span class="eyebrow">Videos publicitarios animados</span>
+          <h2>Tu marca, <span class="gradient-text">en movimiento.</span></h2>
+          <p>Creamos videos animados que detienen el scroll: perfectos para Reels, TikTok, estados de WhatsApp y anuncios pagados. Dale play a estos ejemplos.</p>
+          <div class="spot-tabs" role="tablist" aria-label="Videos de ejemplo">
+            <button class="spot-tab is-active" role="tab" aria-selected="true" data-spot="marca">🚀 Lanzamiento de marca</button>
+            <button class="spot-tab" role="tab" aria-selected="false" data-spot="invitaciones">💌 Invitaciones</button>
+            <button class="spot-tab" role="tab" aria-selected="false" data-spot="negocios">🏪 Negocios</button>
+          </div>
+          <ul class="checklist">
+            <li>Formato vertical 9:16 y cuadrado 1:1</li>
+            <li>Tipografía animada y motion graphics</li>
+            <li>Con tu logo, colores y llamado a la acción</li>
+            <li>Entrega en MP4 listo para publicar</li>
+          </ul>
+          <div class="pf__actions">
+            <a class="btn btn--primary" href="videos/index.html" target="_blank" rel="noopener">Abrir estudio de video ↗</a>
+            <a class="btn btn--ghost" href="#contacto" data-service="Video publicitario animado">Quiero un video</a>
+          </div>
+        </div>
+        <div class="videos__player reveal">
+          <div class="phone-frame phone-frame--video">
+            <span class="phone-frame__island"></span>
+            <div class="screen screen--video">
+              <iframe id="spotFrame" data-src="videos/index.html?embed=1&amp;spot=marca&amp;format=vertical&amp;autoplay=1" title="Video publicitario animado" tabindex="-1"></iframe>
+              <div class="screen__loader"><span></span></div>
+            </div>
+          </div>
+          <div class="reel-badges" aria-hidden="true">
+            <span>Reels</span><span>TikTok</span><span>Estados</span><span>Anuncios</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BANDA DE TEXTO ============ -->
+    <div class="band" aria-hidden="true">
+      <div class="band__track" id="bandTrack">
+        <span>Páginas web</span><i>✦</i><span>Sistemas</span><i>✦</i><span>Invitaciones</span><i>✦</i><span>Software a la medida</span><i>✦</i>
+        <span>Páginas web</span><i>✦</i><span>Sistemas</span><i>✦</i><span>Invitaciones</span><i>✦</i><span>Software a la medida</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ INVITATIONS DEMO ============ -->
+    <section class="section section--alt" id="invitaciones">
+      <div class="container invite">
+        <div class="invite__copy reveal">
+          <span class="eyebrow">Demo interactiva</span>
+          <h2>Invitaciones que <span class="gradient-text">se sienten vivas.</span></h2>
+          <p>Elige un tipo de evento y mira cómo cambia la invitación en tiempo real. Así de personalizable es la tuya.</p>
+
+          <div class="tabs" role="tablist" aria-label="Tipo de evento">
+            <button class="tab is-active" role="tab" aria-selected="true" data-theme="boda">💍 Boda</button>
+            <button class="tab" role="tab" aria-selected="false" data-theme="xv">👑 XV años</button>
+            <button class="tab" role="tab" aria-selected="false" data-theme="bautizo">🕊️ Bautizo</button>
+            <button class="tab" role="tab" aria-selected="false" data-theme="corp">🏢 Corporativo</button>
+          </div>
+
+          <ul class="checklist">
+            <li>Cuenta regresiva en tiempo real</li>
+            <li>Ubicación con Google Maps</li>
+            <li>Confirmación de asistencia por WhatsApp</li>
+            <li>Música de fondo, galería y código de vestimenta</li>
+            <li>Enlace único para compartir en segundos</li>
+          </ul>
+          <a href="#contacto" data-service="Invitación digital" class="btn btn--primary">Quiero mi invitación</a>
+        </div>
+
+        <div class="phone-wrap reveal">
+          <div class="phone" id="phone" data-theme="boda">
+            <div class="phone__notch"></div>
+            <div class="phone__screen">
+              <div class="inv">
+                <div class="inv__petals" aria-hidden="true"></div>
+                <small class="inv__kicker" id="invKicker">Nos casamos</small>
+                <h3 class="inv__names" id="invNames">Ana &amp; Luis</h3>
+                <p class="inv__date" id="invDate">Sábado 14 de febrero</p>
+                <div class="countdown" id="countdown">
+                  <div><b data-cd="d">00</b><small>días</small></div>
+                  <div><b data-cd="h">00</b><small>hrs</small></div>
+                  <div><b data-cd="m">00</b><small>min</small></div>
+                  <div><b data-cd="s">00</b><small>seg</small></div>
+                </div>
+                <div class="inv__info">
+                  <p><span>📍</span> <span id="invPlace">Hacienda Los Olivos</span></p>
+                  <p><span>🕗</span> <span id="invTime">6:00 p.m.</span></p>
+                  <p><span>👗</span> <span id="invDress">Formal · Etiqueta</span></p>
+                </div>
+                <button class="inv__btn" type="button" id="invBtn">Confirmar asistencia</button>
+                <small class="inv__toast" id="invToast">¡Gracias! Tu confirmación fue enviada ✨</small>
+              </div>
+            </div>
+          </div>
+          <div class="phone-glow" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="section" id="proceso">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Cómo trabajamos</span>
+          <h2>De la idea al lanzamiento, <span class="gradient-text">sin complicaciones.</span></h2>
+        </header>
+
+        <ol class="timeline" id="timeline">
+          <li class="timeline__line" aria-hidden="true"><span id="timelineFill"></span></li>
+          <li class="step reveal">
+            <span class="step__num">01</span>
+            <h3>Escuchamos</h3>
+            <p>Platicamos sobre tu negocio, tus metas y lo que necesitas. Sin tecnicismos.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">02</span>
+            <h3>Diseñamos</h3>
+            <p>Te presentamos una propuesta visual y un plan claro con tiempos y costos.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">03</span>
+            <h3>Desarrollamos</h3>
+            <p>Construimos tu proyecto y te mostramos avances para que todo quede como lo imaginas.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">04</span>
+            <h3>Lanzamos y acompañamos</h3>
+            <p>Publicamos, te capacitamos y seguimos contigo con soporte y mejoras.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ WHY ============ -->
+    <section class="section section--alt">
+      <div class="container why">
+        <header class="section__head section__head--left reveal">
+          <span class="eyebrow">¿Por qué KODARA?</span>
+          <h2>Experiencia real, <span class="gradient-text">trato humano.</span></h2>
+          <p>Más de 9 años resolviendo problemas con tecnología nos enseñaron que un buen proyecto combina ingeniería sólida con comunicación clara.</p>
+        </header>
+        <div class="why__grid">
+          <div class="card mini reveal"><span>⚡</span><h4>Rápido y optimizado</h4><p>Sitios ligeros que cargan en segundos y posicionan mejor.</p></div>
+          <div class="card mini reveal"><span>🎯</span><h4>Hecho a tu medida</h4><p>Nada de plantillas genéricas: tu proyecto se adapta a ti.</p></div>
+          <div class="card mini reveal"><span>🔒</span><h4>Seguro y confiable</h4><p>Buenas prácticas, respaldos y código mantenible.</p></div>
+          <div class="card mini reveal"><span>🤝</span><h4>Soporte cercano</h4><p>Hablas directo con quien desarrolla tu proyecto.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUALITY ============ -->
+    <section class="section quality" id="calidad">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Calidad excelente</span>
+          <h2>Cuidamos cada detalle, <span class="gradient-text">hasta el último pixel.</span></h2>
+          <p>Medimos cada proyecto con herramientas profesionales como Google Lighthouse. Este es el estándar que buscamos en cada entrega:</p>
+        </header>
+
+        <div class="rings">
+          <div class="ring reveal" data-value="98">
+            <svg viewBox="0 0 120 120"><circle class="ring__bg" cx="60" cy="60" r="52"/><circle class="ring__fg" cx="60" cy="60" r="52"/></svg>
+            <strong><span class="ring__num">0</span></strong><small>Rendimiento</small>
+          </div>
+          <div class="ring reveal" data-value="100">
+            <svg viewBox="0 0 120 120"><circle class="ring__bg" cx="60" cy="60" r="52"/><circle class="ring__fg" cx="60" cy="60" r="52"/></svg>
+            <strong><span class="ring__num">0</span></strong><small>Accesibilidad</small>
+          </div>
+          <div class="ring reveal" data-value="100">
+            <svg viewBox="0 0 120 120"><circle class="ring__bg" cx="60" cy="60" r="52"/><circle class="ring__fg" cx="60" cy="60" r="52"/></svg>
+            <strong><span class="ring__num">0</span></strong><small>Buenas prácticas</small>
+          </div>
+          <div class="ring reveal" data-value="100">
+            <svg viewBox="0 0 120 120"><circle class="ring__bg" cx="60" cy="60" r="52"/><circle class="ring__fg" cx="60" cy="60" r="52"/></svg>
+            <strong><span class="ring__num">0</span></strong><small>SEO</small>
+          </div>
+        </div>
+
+        <div class="bento">
+          <article class="card bento__item bento__item--wide reveal">
+            <div class="bento__copy">
+              <span class="bento__kicker">01 · Código</span>
+              <h3>Limpio, ordenado y escalable</h3>
+              <p>Escribimos código pensado para crecer contigo: fácil de mantener, documentado y sin atajos que después cuestan caro.</p>
+            </div>
+            <pre class="bento__code" aria-hidden="true"><span class="c">// calidad.config.js</span>
+<span class="k">export default</span> {
+  pruebas: <span class="s">'en cada entrega'</span>,
+  responsivo: <span class="n">true</span>,
+  seguridad: <span class="s">'primero'</span>,
+  detalles: <span class="s">'obsesivos'</span>,
+};</pre>
+          </article>
+          <article class="card bento__item reveal">
+            <span class="bento__kicker">02 · Velocidad</span>
+            <h3>Carga en un parpadeo</h3>
+            <div class="speed" aria-hidden="true"><div class="speed__bar"><span></span></div><div class="speed__meta"><span>Carga</span><b>0.8 s</b></div></div>
+            <p>Imágenes optimizadas y código ligero para que nadie se vaya esperando.</p>
+          </article>
+          <article class="card bento__item reveal">
+            <span class="bento__kicker">03 · Seguridad</span>
+            <h3>Protegido de verdad</h3>
+            <ul class="bento__list">
+              <li>Certificado HTTPS</li>
+              <li>Contraseñas cifradas</li>
+              <li>Respaldos de información</li>
+            </ul>
+          </article>
+          <article class="card bento__item reveal">
+            <span class="bento__kicker">04 · Dispositivos</span>
+            <h3>Probado en todas las pantallas</h3>
+            <div class="devices" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+              <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 18h2"/></svg>
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M1 20h22"/></svg>
+              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <p>Celular, tablet, laptop y monitor: se ve impecable en cada uno.</p>
+          </article>
+          <article class="card bento__item bento__item--accent reveal">
+            <span class="bento__kicker">05 · Acompañamiento</span>
+            <h3>No te dejamos solo</h3>
+            <p>Te capacitamos, resolvemos dudas y seguimos mejorando tu proyecto después de la entrega.</p>
+            <a href="#contacto" class="service__link">Hablemos de tu proyecto →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLANS ============ -->
+    <section class="section" id="planes">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Planes</span>
+          <h2>Elige cómo empezar. <span class="gradient-text">Crecemos contigo.</span></h2>
+          <p>Cada proyecto se cotiza a la medida. Estos son los puntos de partida más comunes.</p>
+        </header>
+
+        <div class="plans">
+          <article class="card plan reveal">
+            <h3>Despegue</h3>
+            <p class="plan__desc">Ideal para emprendedores y eventos.</p>
+            <ul>
+              <li>Landing page o invitación digital</li>
+              <li>Diseño responsivo</li>
+              <li>Botón de WhatsApp y redes</li>
+              <li>Entrega rápida</li>
+            </ul>
+            <a href="#contacto" data-service="Plan Despegue" class="btn btn--ghost btn--block">Cotizar</a>
+          </article>
+          <article class="card plan plan--featured reveal">
+            <span class="badge">Recomendado</span>
+            <h3>Crecimiento</h3>
+            <p class="plan__desc">Para negocios que quieren vender en línea.</p>
+            <ul>
+              <li>Sitio web de varias secciones</li>
+              <li>Panel para editar contenido</li>
+              <li>SEO básico y analítica</li>
+              <li>Formularios y catálogo</li>
+              <li>Soporte post-lanzamiento</li>
+            </ul>
+            <a href="#contacto" data-service="Plan Crecimiento" class="btn btn--primary btn--block">Cotizar</a>
+          </article>
+          <article class="card plan reveal">
+            <h3>A la medida</h3>
+            <p class="plan__desc">Sistemas y software para tu operación.</p>
+            <ul>
+              <li>Análisis de procesos</li>
+              <li>Sistema o app personalizada</li>
+              <li>Integraciones y automatización</li>
+              <li>Mantenimiento continuo</li>
+            </ul>
+            <a href="#contacto" data-service="Software a la medida" class="btn btn--ghost btn--block">Agendar llamada</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section section--alt" id="faq">
+      <div class="container faq">
+        <header class="section__head reveal">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2>Resolvemos tus dudas</h2>
+        </header>
+        <div class="faq__list">
+          <details class="faq__item reveal">
+            <summary>¿Cuánto tiempo tarda mi proyecto?</summary>
+            <p>Una invitación digital o landing page puede estar lista en pocos días. Sitios completos y sistemas dependen del alcance; siempre te damos un calendario claro desde el inicio.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>¿Cuánto cuesta una página web o sistema?</summary>
+            <p>Depende de lo que necesites. Cuéntanos tu idea y te enviamos una cotización gratuita y sin compromiso, con opciones que se ajusten a tu presupuesto.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>¿Puedo editar mi página después?</summary>
+            <p>Sí. Podemos incluir un panel sencillo para que actualices textos, imágenes y productos, o encargarnos nosotros del mantenimiento.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>¿Cómo comparto mi invitación digital?</summary>
+            <p>Recibes un enlace único que puedes enviar por WhatsApp, redes sociales o correo. Tus invitados la abren desde su celular sin instalar nada.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>¿Trabajan con clientes de otras ciudades?</summary>
+            <p>¡Claro! Trabajamos de forma 100% remota con videollamadas, WhatsApp y avances en línea.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contacto">
+      <div class="orb orb--3" aria-hidden="true"></div>
+      <div class="container contact__inner">
+        <div class="contact__copy reveal">
+          <span class="eyebrow">Hablemos</span>
+          <h2>¿Listo para crecer <span class="gradient-text">en digital?</span></h2>
+          <p>Cuéntanos tu idea y te respondemos con una propuesta gratuita. Sin compromiso.</p>
+          <ul class="contact__list">
+            <li><span>💬</span> <a href="#" class="js-wa">WhatsApp <span class="js-wa-num"></span></a></li>
+            <li><span>✉️</span> <a href="#" class="js-mail">Escríbenos por correo</a></li>
+            <li><span>📍</span> Atención en todo México y Latinoamérica</li>
+          </ul>
+        </div>
+
+        <form class="card form reveal" id="contactForm" novalidate>
+          <div class="field">
+            <label for="fName">Nombre</label>
+            <input id="fName" name="nombre" type="text" placeholder="¿Cómo te llamas?" required autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="fService">¿Qué necesitas?</label>
+            <select id="fService" name="servicio" required>
+              <option value="Página web">Página web</option>
+              <option value="Sistema web">Sistema web</option>
+              <option value="Invitación digital">Invitación digital</option>
+              <option value="Software a la medida">Software a la medida</option>
+              <option value="Video publicitario animado">Video publicitario animado</option>
+              <option value="Micrositio de evento">Micrositio de estreno o evento</option>
+              <option value="Plan Despegue">Plan Despegue</option>
+              <option value="Plan Crecimiento">Plan Crecimiento</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fMsg">Cuéntanos tu idea</label>
+            <textarea id="fMsg" name="mensaje" rows="4" placeholder="Ej. Necesito una página para mi restaurante con menú y reservaciones…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block btn--lg">Enviar por WhatsApp <span aria-hidden="true">→</span></button>
+          <p class="form__note" id="formNote">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#inicio" class="brand">
+          <img class="brand__mark" src="assets/logo-mark.svg" alt="" width="36" height="36" />
+          <span class="brand__name">KODARA<small>LABS</small></span>
+        </a>
+        <p>Ingeniería digital a la medida. Más de 9 años creando páginas web, sistemas, invitaciones digitales y software para negocios que quieren crecer.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Explora</h4>
+        <a href="#servicios">Servicios</a>
+        <a href="#portafolio">Portafolio</a>
+        <a href="#calidad">Calidad</a>
+        <a href="#planes">Planes</a>
+      </div>
+      <div class="footer__col">
+        <h4>Demos</h4>
+        <a href="demos/restaurante.html" target="_blank" rel="noopener">Restaurante</a>
+        <a href="demos/punto-de-venta.html" target="_blank" rel="noopener">Punto de venta</a>
+        <a href="demos/invitacion.html" target="_blank" rel="noopener">Invitación de boda</a>
+        <a href="demos/tienda.html" target="_blank" rel="noopener">Tienda en línea</a>
+      </div>
+      <div class="footer__col">
+        <h4>Contacto</h4>
+        <a href="#" class="js-wa">WhatsApp: <span class="js-wa-num"></span></a>
+        <a href="#" class="js-mail"></a>
+        <span>México y Latinoamérica</span>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span id="year"></span> KODARA Labs. Todos los derechos reservados.</p>
+      <a href="#inicio" class="to-top">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <a href="#" class="wa-float js-wa" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4Z"/></svg>
+  </a>
+
+  <script src="js/main.js"></script>
+  <script src="js/pro.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>01 · Marca — KODARA Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brand.css">
+<style>
+  .post { display: flex; flex-direction: column; }
+  .hero { margin-top: 56px; }
+  .hero .eyebrow { margin-bottom: 28px; }
+  .hero .h1 { font-size: 100px; }
+  .hero .lead { margin-top: 26px; max-width: 760px; }
+
+  .services { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .svc { display: flex; align-items: center; gap: 18px; padding: 16px 22px; border-radius: 20px; }
+  .svc .icon-tile { width: 52px; height: 52px; border-radius: 14px; }
+  .svc span { font: 600 25px/1.1 var(--font-head); letter-spacing: -0.01em; }
+
+  .bottom { margin-top: auto; }
+
+  /* Emblema decorativo */
+  .orb {
+    position: absolute; right: -150px; top: 70px; width: 560px; height: 560px; z-index: -1;
+    border-radius: 50%;
+    border: 1px solid rgba(124,92,255,0.25);
+  }
+  .orb::before, .orb::after {
+    content: ""; position: absolute; border-radius: 50%; border: 1px solid rgba(34,211,238,0.18);
+  }
+  .orb::before { inset: 70px; }
+  .orb::after  { inset: 140px; border-color: rgba(124,92,255,0.22); }
+  .orb .big-mark { position: absolute; width: 190px; height: 190px; left: 185px; top: 185px; opacity: 0.16; transform: rotate(-8deg); }
+</style>
+</head>
+<body>
+<main class="canvas post">
+  <div class="grid-bg"></div>
+  <div class="glow violet" style="width:620px;height:520px;left:-200px;top:-160px"></div>
+  <div class="glow cyan" style="width:520px;height:420px;right:-180px;bottom:-140px"></div>
+  <div class="orb"><img class="big-mark" src="../../assets/logo-mark.svg" alt=""></div>
+
+  <header class="top">
+    <div class="brand">
+      <img class="mark" src="../../assets/logo-mark.svg" alt="KODARA Labs">
+      <div class="wordmark"><span class="k">KODARA</span><span class="l">LABS</span></div>
+    </div>
+    <div class="pill"><span class="dot"></span>Ya estamos en línea</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Ingeniería digital a la medida</div>
+    <h1 class="h1">Tu idea,<br>convertida en<br><span class="grad-text">software.</span></h1>
+    <p class="lead">Diseñamos y desarrollamos soluciones digitales para negocios que quieren <strong>crecer en serio.</strong></p>
+  </section>
+
+  <section class="services">
+    <div class="svc glass">
+      <div class="icon-tile"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <span>Páginas web</span>
+    </div>
+    <div class="svc glass">
+      <div class="icon-tile"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></div>
+      <span>Sistemas web</span>
+    </div>
+    <div class="svc glass">
+      <div class="icon-tile"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+      <span>Invitaciones digitales</span>
+    </div>
+    <div class="svc glass">
+      <div class="icon-tile"><svg class="ico" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+      <span>Software a la medida</span>
+    </div>
+  </section>
+
+  <footer class="bottom">
+    <div class="badge-exp"><span class="n">+9</span><span>años de<br>experiencia</span></div>
+    <div class="cta">Cotiza gratis por WhatsApp
+      <svg class="ico" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

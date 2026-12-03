@@ -1,0 +1,156 @@
+/* ==========================================================
+   KODARA Labs · Sistema visual para redes sociales
+   Archivo compartido por todas las plantillas de esta carpeta.
+   ========================================================== */
+
+:root {
+  --bg-0: #070A1A;
+  --bg-1: #0B1028;
+  --violet: #7C5CFF;
+  --cyan: #22D3EE;
+  --magenta: #F472B6;
+  --gold: #F5C77E;
+  --text: #F5F7FF;
+  --muted: #9AA3C7;
+  --line: rgba(154, 163, 199, 0.16);
+  --glass: rgba(255, 255, 255, 0.045);
+  --glass-strong: rgba(255, 255, 255, 0.07);
+  --grad: linear-gradient(100deg, #7C5CFF 0%, #5B7BFF 45%, #22D3EE 100%);
+  --grad-warm: linear-gradient(100deg, #F472B6 0%, #F59AB8 45%, #F5C77E 100%);
+  --font-head: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg-0);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* ---------- Lienzo ---------- */
+.canvas {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 700px at 50% -10%, #0F1638 0%, transparent 60%),
+    linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
+  isolation: isolate;
+}
+.post  { width: 1080px; height: 1080px; padding: 72px 80px; }
+.story { width: 1080px; height: 1920px; padding: 150px 88px; }
+
+/* Cuadrícula sutil con desvanecido */
+.grid-bg {
+  position: absolute; inset: 0; z-index: -2;
+  background-image:
+    linear-gradient(to right, rgba(154,163,199,0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(154,163,199,0.07) 1px, transparent 1px);
+  background-size: 54px 54px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 30%, transparent 100%);
+          mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 30%, transparent 100%);
+}
+.dots-bg {
+  position: absolute; inset: 0; z-index: -2;
+  background-image: radial-gradient(rgba(154,163,199,0.22) 1.2px, transparent 1.4px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 100%);
+          mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 100%);
+}
+
+/* Destellos de color */
+.glow { position: absolute; border-radius: 50%; filter: blur(90px); z-index: -1; pointer-events: none; }
+.glow.violet  { background: rgba(124, 92, 255, 0.55); }
+.glow.cyan    { background: rgba(34, 211, 238, 0.38); }
+.glow.magenta { background: rgba(244, 114, 182, 0.42); }
+.glow.gold    { background: rgba(245, 199, 126, 0.30); }
+
+/* ---------- Marca ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 16px; }
+.brand .mark { width: 56px; height: 56px; display: block; filter: drop-shadow(0 8px 24px rgba(124,92,255,0.45)); }
+.wordmark { display: flex; align-items: baseline; gap: 10px; font-family: var(--font-head); line-height: 1; }
+.wordmark .k { font-weight: 700; font-size: 30px; letter-spacing: 0.04em; color: var(--text); }
+.wordmark .l { font-weight: 500; font-size: 14px; letter-spacing: 0.42em; color: var(--muted); }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 11px 20px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--glass);
+  font: 500 18px/1 var(--font-body); color: var(--muted); letter-spacing: 0.01em;
+  backdrop-filter: blur(12px);
+}
+.pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+
+/* ---------- Tipografía ---------- */
+.eyebrow {
+  font: 600 20px/1 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--cyan);
+}
+.h1 {
+  font-family: var(--font-head); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02;
+  color: var(--text);
+}
+.grad-text {
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.grad-warm-text {
+  background: var(--grad-warm); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lead { font: 400 26px/1.45 var(--font-body); color: var(--muted); }
+.lead strong { color: var(--text); font-weight: 600; }
+
+/* ---------- Componentes ---------- */
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.075), rgba(255,255,255,0.025));
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08);
+  backdrop-filter: blur(18px);
+}
+
+.chip {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 14px 22px; border-radius: 16px;
+  background: var(--glass); border: 1px solid var(--line);
+  font: 500 22px/1 var(--font-body); color: var(--text);
+}
+.chip svg { width: 24px; height: 24px; flex: none; }
+
+.icon-tile {
+  width: 56px; height: 56px; border-radius: 16px; flex: none;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, rgba(124,92,255,0.28), rgba(34,211,238,0.18));
+  border: 1px solid rgba(124,92,255,0.35);
+  color: #CFC4FF;
+}
+.icon-tile svg { width: 28px; height: 28px; }
+
+.ico { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* CTA */
+.bottom { display: flex; align-items: center; justify-content: space-between; }
+.cta {
+  display: inline-flex; align-items: center; gap: 14px;
+  padding: 20px 30px; border-radius: 999px;
+  background: var(--grad);
+  font: 700 23px/1 var(--font-head); color: #fff; letter-spacing: -0.005em;
+  box-shadow: 0 18px 50px -12px rgba(124,92,255,0.75), inset 0 1px 0 rgba(255,255,255,0.35);
+}
+.cta svg { width: 26px; height: 26px; }
+.url { font: 500 20px/1 var(--font-body); color: var(--muted); letter-spacing: 0.02em; }
+.url b { color: var(--text); font-weight: 600; }
+
+.badge-exp {
+  display: inline-flex; align-items: center; gap: 14px;
+  font: 500 20px/1.2 var(--font-body); color: var(--muted);
+}
+.badge-exp .n {
+  font: 700 44px/1 var(--font-head); letter-spacing: -0.03em;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.divider { height: 1px; background: linear-gradient(90deg, transparent, var(--line) 15%, var(--line) 85%, transparent); }

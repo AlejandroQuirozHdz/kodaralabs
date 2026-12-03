@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>06 · Experiencia — KODARA Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brand.css">
+<style>
+  .post { display: flex; flex-direction: column; }
+  .hero { margin-top: 70px; display: flex; align-items: center; gap: 34px; }
+  .big {
+    font: 700 330px/0.86 var(--font-head); letter-spacing: -0.05em; padding: 0 18px 10px 0;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 20px 60px rgba(124,92,255,0.45));
+  }
+  .hero .h1 { font-size: 64px; }
+  .hero .h1 small { display: block; margin-top: 14px; font: 500 24px/1.35 var(--font-body); color: var(--muted); letter-spacing: 0; }
+
+  .grid { margin-top: 70px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .item { padding: 32px 30px; border-radius: 22px; display: flex; gap: 20px; align-items: flex-start; }
+  .item h3 { font: 600 26px/1.1 var(--font-head); letter-spacing: -0.015em; }
+  .item p { margin-top: 8px; font: 400 18px/1.4 var(--font-body); color: var(--muted); }
+
+  .bottom { margin-top: auto; }
+</style>
+</head>
+<body>
+<main class="canvas post">
+  <div class="dots-bg"></div>
+  <div class="glow violet" style="width:640px;height:560px;left:-180px;top:40px"></div>
+  <div class="glow cyan" style="width:460px;height:400px;right:-140px;top:-120px"></div>
+
+  <header class="top">
+    <div class="brand">
+      <img class="mark" src="../../assets/logo-mark.svg" alt="KODARA Labs">
+      <div class="wordmark"><span class="k">KODARA</span><span class="l">LABS</span></div>
+    </div>
+    <div class="pill"><span class="dot"></span>Experiencia comprobada</div>
+  </header>
+
+  <section class="hero">
+    <div class="big">+9</div>
+    <h1 class="h1">años creando<br><span class="grad-text">soluciones digitales.</span>
+      <small>Ingeniería sólida y trato cercano.</small></h1>
+  </section>
+
+  <section class="grid">
+    <div class="item glass">
+      <div class="icon-tile"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+      <div><h3>Diseño responsivo</h3><p>Perfecto en celular, tablet y PC.</p></div>
+    </div>
+    <div class="item glass">
+      <div class="icon-tile"><svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <div><h3>Soporte cercano</h3><p>Directo con quien programa.</p></div>
+    </div>
+    <div class="item glass">
+      <div class="icon-tile"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <div><h3>Entrega a tiempo</h3><p>Calendario claro desde el primer día.</p></div>
+    </div>
+    <div class="item glass">
+      <div class="icon-tile"><svg class="ico" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><path d="M7.5 7.5h.01"/></svg></div>
+      <div><h3>Precio justo</h3><p>Cotización clara y sin sorpresas.</p></div>
+    </div>
+  </section>
+
+  <footer class="bottom">
+    <div class="url">kodaralabs.github.io</div>
+    <div class="cta">Cotiza gratis por WhatsApp
+      <svg class="ico" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

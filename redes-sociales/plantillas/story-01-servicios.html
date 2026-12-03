@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Historia 01 · Servicios — KODARA Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brand.css">
+<style>
+  .story { display: flex; flex-direction: column; }
+  .top { justify-content: center; }
+  .brand .mark { width: 72px; height: 72px; }
+  .wordmark .k { font-size: 40px; }
+  .wordmark .l { font-size: 18px; }
+
+  .hero { margin-top: 90px; text-align: center; }
+  .hero .eyebrow { font-size: 24px; }
+  .hero .h1 { margin-top: 26px; font-size: 104px; }
+
+  .list { margin-top: 84px; display: grid; gap: 22px; }
+  .svc { display: flex; align-items: center; gap: 30px; padding: 42px 38px; border-radius: 28px; }
+  .svc .icon-tile { width: 92px; height: 92px; border-radius: 24px; }
+  .svc .icon-tile svg { width: 44px; height: 44px; }
+  .svc h3 { font: 700 40px/1.05 var(--font-head); letter-spacing: -0.02em; }
+  .svc p { margin-top: 10px; font: 400 25px/1.35 var(--font-body); color: var(--muted); }
+  .svc.hot { background: linear-gradient(135deg, rgba(124,92,255,0.22), rgba(34,211,238,0.08)); border-color: rgba(124,92,255,0.5); }
+
+  .bottom { margin-top: auto; flex-direction: column; gap: 26px; }
+  .cta { font-size: 36px; padding: 32px 56px; gap: 20px; }
+  .cta svg { width: 36px; height: 36px; }
+  .url { font-size: 26px; }
+  .exp { font: 500 26px/1 var(--font-body); color: var(--muted); }
+  .exp b { font-family: var(--font-head); background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 34px; }
+</style>
+</head>
+<body>
+<main class="canvas story">
+  <div class="grid-bg"></div>
+  <div class="glow violet" style="width:800px;height:700px;left:-300px;top:-200px"></div>
+  <div class="glow cyan" style="width:700px;height:600px;right:-300px;bottom:200px"></div>
+
+  <header class="top">
+    <div class="brand">
+      <img class="mark" src="../../assets/logo-mark.svg" alt="KODARA Labs">
+      <div class="wordmark"><span class="k">KODARA</span><span class="l">LABS</span></div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Ingeniería digital a la medida</div>
+    <h1 class="h1">¿Qué necesita<br><span class="grad-text">tu negocio?</span></h1>
+  </section>
+
+  <section class="list">
+    <div class="svc glass">
+      <div class="icon-tile"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <div><h3>Páginas web</h3><p>Landing pages, sitios y tiendas en línea.</p></div>
+    </div>
+    <div class="svc glass">
+      <div class="icon-tile"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></div>
+      <div><h3>Sistemas web</h3><p>Inventarios, punto de venta, CRM y paneles.</p></div>
+    </div>
+    <div class="svc glass hot">
+      <div class="icon-tile"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+      <div><h3>Invitaciones digitales</h3><p>Bodas, XV años, bautizos y eventos.</p></div>
+    </div>
+    <div class="svc glass">
+      <div class="icon-tile"><svg class="ico" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+      <div><h3>Software a la medida</h3><p>Automatización, integraciones y apps.</p></div>
+    </div>
+  </section>
+
+  <footer class="bottom">
+    <div class="exp"><b>+9</b> años de experiencia</div>
+    <div class="cta">Cotiza gratis
+      <svg class="ico" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </div>
+    <div class="url"><b>kodaralabs.github.io</b></div>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brasa &amp; Leña · Cocina de fuego</title>
+<meta name="description" content="Brasa & Leña: cocina mexicana contemporánea a la leña. Cortes, tacos y mezcales en Roma Norte. Reserva tu mesa por WhatsApp.">
+<meta name="theme-color" content="#140F0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140F0C'/%3E%3Cpath d='M32 10c2 9 13 15 13 28a13 13 0 0 1-26 0c0-7 4-11 7-14 0 5 2 8 4 9-2-7 0-15 2-23z' fill='none' stroke='%23E2683C' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="restaurante.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- ============ SVG SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-flame" viewBox="0 0 64 64"><path d="M32 6c2 10 14 16 14 30a14 14 0 0 1-28 0c0-8 4-12 8-16 0 6 2 9 5 10-2-8 0-16 1-24z"/><path d="M32 52a6 6 0 0 1-6-6c0-4 3-6 5-9 1 3 7 5 7 9a6 6 0 0 1-6 6z"/></symbol>
+    <symbol id="i-steak" viewBox="0 0 64 64"><path d="M10 35c0-10 9-18 22-18 12 0 21 6 21 15 0 10-9 17-22 17C18 49 10 43 10 35z"/><path d="M16 35c1-7 8-12 16-12"/><circle cx="39" cy="34" r="4.5"/><path d="M21 42c5 2 11 2 16 0"/></symbol>
+    <symbol id="i-tomahawk" viewBox="0 0 64 64"><path d="M6 40c0-9 8-15 18-15 9 0 16 5 16 12 0 8-7 13-17 13C13 50 6 46 6 40z"/><path d="M12 40c1-5 6-9 12-9"/><circle cx="29" cy="39" r="3.5"/><path d="M36 30l16-16"/><path d="M40 33l15-15"/><circle cx="55" cy="12" r="3.2"/><circle cx="58" cy="16" r="3.2"/></symbol>
+    <symbol id="i-taco" viewBox="0 0 64 64"><path d="M8 32a24 20 0 0 0 48 0"/><path d="M8 32c3-5 7-3 10-6s7-2 10-4 7 1 10-1 8 1 10 2 7 3 8 9"/><circle cx="22" cy="28" r="1.4"/><circle cx="34" cy="25" r="1.4"/><circle cx="45" cy="28" r="1.4"/><path d="M14 40c5 6 11 8 18 8"/><path d="M6 56h52"/></symbol>
+    <symbol id="i-avocado" viewBox="0 0 64 64"><path d="M32 7c-8 0-11 12-15 21-5 11-3 28 15 28s20-17 15-28C43 19 40 7 32 7z"/><circle cx="32" cy="39" r="8"/><path d="M28 36a4 4 0 0 1 4-3"/></symbol>
+    <symbol id="i-bone" viewBox="0 0 64 64"><rect x="8" y="23" width="48" height="18" rx="9"/><ellipse cx="32" cy="32" rx="15" ry="4.5"/><path d="M14 18l3 4M50 18l-3 4M20 46l2-4M44 46l-2-4"/></symbol>
+    <symbol id="i-corn" viewBox="0 0 64 64"><path d="M32 7c7 0 10 10 10 21s-3 20-10 20-10-9-10-20S25 7 32 7z"/><path d="M23 18h18M22 26h20M22 34h20M24 42h16M32 8v40"/><path d="M23 38c-6 4-10 11-11 18 7-2 13-6 17-11M41 38c6 4 10 11 11 18-7-2-13-6-17-11"/></symbol>
+    <symbol id="i-chili" viewBox="0 0 64 64"><path d="M45 17c-2 6-6 8-11 10-9 4-17 12-21 27 11-4 22-11 28-19 5-6 6-12 4-18z"/><path d="M45 17c1-5 5-8 10-8"/><path d="M41 14c3-1 6 0 8 3"/><path d="M22 42c3-4 7-7 11-9"/></symbol>
+    <symbol id="i-fish" viewBox="0 0 64 64"><path d="M6 32c8-10 20-14 32-10 6 2 10 6 12 10-2 4-6 8-12 10-12 4-24 0-32-10z"/><path d="M50 32l9-9v18z"/><circle cx="16" cy="30" r="1.6"/><path d="M26 24c2 5 2 11 0 16M34 23c2 6 2 12 0 18M42 25c1.5 4 1.5 10 0 14"/></symbol>
+    <symbol id="i-flan" viewBox="0 0 64 64"><path d="M18 46l4-21h20l4 21z"/><ellipse cx="32" cy="25" rx="10" ry="2.5"/><path d="M22 26c1 4 3 3 4 6s3 0 4 3 3-1 4 2 3-1 4-4 2-2 3-6"/><path d="M8 50h48"/><path d="M12 50c2 4 8 6 20 6s18-2 20-6"/></symbol>
+    <symbol id="i-churro" viewBox="0 0 64 64"><g transform="rotate(-38 30 30)"><rect x="6" y="20" width="40" height="7" rx="3.5"/><rect x="8" y="31" width="38" height="7" rx="3.5"/><path d="M14 20v7M22 20v7M30 20v7M38 20v7M16 31v7M24 31v7M32 31v7M40 31v7"/></g><path d="M40 42h18l-2 12H42z"/><path d="M42 46h14"/></symbol>
+    <symbol id="i-icecream" viewBox="0 0 64 64"><path d="M22 30l10 26 10-26"/><path d="M19 30a13 13 0 0 1 26 0z"/><path d="M25 36l12 8M27 42l8-4M24 31l15 0"/><path d="M28 12c0-3 2-5 4-5"/></symbol>
+    <symbol id="i-banana" viewBox="0 0 64 64"><path d="M10 38c10 9 31 9 42-10 2-4 2-8 0-11-4 11-15 17-27 17-7 0-11-1-15 4z"/><path d="M52 17l3-5"/><path d="M18 40c8 4 20 3 28-6"/><path d="M6 54h52"/></symbol>
+    <symbol id="i-mezcal" viewBox="0 0 64 64"><path d="M20 20h18l-2 30H22z"/><path d="M20.6 28h16.8"/><path d="M26 38l3 3 4-6"/><circle cx="47" cy="42" r="8"/><path d="M47 34v16M39 42h16M41.5 36.5l11 11M52.5 36.5l-11 11"/></symbol>
+    <symbol id="i-cocktail" viewBox="0 0 64 64"><path d="M10 16h40c0 10-8 17-20 17S10 26 10 16z"/><path d="M30 33v16M22 53h16"/><path d="M14 21h32"/><circle cx="48" cy="13" r="7"/><path d="M48 6v14M41 13h14"/></symbol>
+    <symbol id="i-jar" viewBox="0 0 64 64"><path d="M20 12h24v5c5 5 5 30 0 35H20c-5-5-5-30 0-35z"/><path d="M20 17h24"/><path d="M18 30c5-2 9 2 14 0s9-2 14 0"/><circle cx="27" cy="40" r="3"/><circle cx="37" cy="44" r="2.5"/><path d="M40 8l6 14"/></symbol>
+    <symbol id="i-olla" viewBox="0 0 64 64"><path d="M14 28h36c0 14-7 24-18 24S14 42 14 28z"/><path d="M50 32c7 0 7 11-1 11"/><path d="M12 28h40"/><path d="M26 10c-2 4 2 6 0 10M34 8c-2 4 2 7 0 12M42 10c-2 4 2 6 0 10"/></symbol>
+    <symbol id="i-mushroom" viewBox="0 0 64 64"><path d="M10 32a22 16 0 0 1 44 0z"/><path d="M25 32c0 8-2 14-2 19h18c0-5-2-11-2-19"/><circle cx="24" cy="24" r="2"/><circle cx="36" cy="21" r="2.5"/><circle cx="44" cy="27" r="1.6"/></symbol>
+    <symbol id="i-pineapple" viewBox="0 0 64 64"><ellipse cx="32" cy="40" rx="12" ry="16"/><path d="M22 30l20 20M22 42l12 12M28 25l16 16M42 30L22 50M42 42L30 54M36 25L20 41"/><path d="M32 24c-2-6-6-10-10-12 5 0 8 2 10 5 2-3 5-5 10-5-4 2-8 6-10 12z"/><path d="M32 17V8"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8L4 20z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.3-1.8-1-1 .8a4 4 0 0 1-2.4-2.4l.8-1-1-1.8z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 5-14 15-15-1 10-6 15-15 15z"/><path d="M5 19l8-8"/></symbol>
+    <symbol id="i-wood" viewBox="0 0 24 24"><ellipse cx="7" cy="12" rx="3" ry="6"/><path d="M7 6h11c2 0 3 3 3 6s-1 6-3 6H7"/><path d="M7 10.5a1 1.5 0 1 0 .1 0"/></symbol>
+    <symbol id="i-agave" viewBox="0 0 24 24"><path d="M12 21V8M12 21c-3-4-7-6-10-6 3 3 5 5 10 6zM12 21c3-4 7-6 10-6-3 3-5 5-10 6zM12 18c-2-5-5-9-8-11 1 5 4 9 8 11zM12 18c2-5 5-9 8-11-1 5-4 9-8 11z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#inicio" class="brand" aria-label="Brasa & Leña, inicio">
+      <span class="brand__mark"><svg viewBox="0 0 64 64"><use href="#i-flame"/></svg></span>
+      <span class="brand__name">Brasa <em>&amp;</em> Leña</span>
+    </a>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#menu">Menú</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#galeria">Galería</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+    <a href="#reservar" class="btn btn--ember btn--sm nav__cta">Reservar</a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="overlay">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="overlay__glow"></div>
+  <nav class="overlay__nav" aria-label="Menú móvil">
+    <a href="#menu" style="--d:0"><small>01</small>Menú</a>
+    <a href="#experiencia" style="--d:1"><small>02</small>Experiencia</a>
+    <a href="#galeria" style="--d:2"><small>03</small>Galería</a>
+    <a href="#reservar" style="--d:3"><small>04</small>Reservar</a>
+    <a href="#visitanos" style="--d:4"><small>05</small>Visítanos</a>
+  </nav>
+  <div class="overlay__foot" style="--d:5">
+    <span>Mar – Dom · desde las 13:00</span>
+    <span>Roma Norte, CDMX</span>
+  </div>
+</div>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio">
+  <canvas class="hero__embers" id="embers" aria-hidden="true"></canvas>
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__grain" aria-hidden="true"></div>
+
+  <div class="hero__seal" aria-hidden="true">
+    <svg viewBox="0 0 400 400" class="seal">
+      <defs>
+        <path id="ring" d="M200,200 m-160,0 a160,160 0 1,1 320,0 a160,160 0 1,1 -320,0"/>
+        <radialGradient id="sealGlow" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#E2683C" stop-opacity=".45"/><stop offset="1" stop-color="#E2683C" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="200" cy="200" r="190" fill="url(#sealGlow)"/>
+      <circle cx="200" cy="200" r="186" class="seal__line"/>
+      <circle cx="200" cy="200" r="132" class="seal__line seal__line--dash"/>
+      <g class="seal__text"><text><textPath href="#ring" startOffset="0">COCINA DE FUEGO · LEÑA DE ENCINO · MEZQUITE · MAÍZ CRIOLLO · </textPath></text></g>
+      <g class="seal__flame" transform="translate(128 118) scale(2.25)"><use href="#i-flame" width="64" height="64"/></g>
+    </svg>
+  </div>
+
+  <div class="container hero__content">
+    <p class="eyebrow hero__in" style="--d:0"><span class="dot"></span> Cocina mexicana contemporánea · CDMX</p>
+    <h1 class="hero__title">
+      <span class="line"><span class="hero__in" style="--d:1">El fuego también</span></span>
+      <span class="line"><span class="hero__in" style="--d:2">es un <em>ingrediente.</em></span></span>
+    </h1>
+    <p class="hero__lead hero__in" style="--d:3">Cortes madurados, tacos de leña y mezcales de autor, cocinados lento sobre encino y mezquite. Una mesa para quedarse.</p>
+    <div class="hero__ctas hero__in" style="--d:4">
+      <a href="#reservar" class="btn btn--ember">Reservar mesa <svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a href="#menu" class="btn btn--ghost">Ver menú</a>
+    </div>
+  </div>
+
+  <div class="container hero__strip-wrap hero__in" style="--d:5">
+    <ul class="hero__strip">
+      <li><svg class="ico"><use href="#i-clock"/></svg><div><small>Horario</small><span>Mar – Dom · 13:00 a 23:00</span></div></li>
+      <li><svg class="ico"><use href="#i-pin"/></svg><div><small>Ubicación</small><span>Calle Colima 218, Roma Norte</span></div></li>
+      <li><svg class="ico"><use href="#i-phone"/></svg><div><small>Reservas</small><a href="https://wa.me/525653491725" target="_blank" rel="noopener">56 5349 1725</a></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Leña de encino</span><i>✦</i><span>Mezquite de Sonora</span><i>✦</i><span>Maíz criollo nixtamalizado</span><i>✦</i><span>Mezcales de autor</span><i>✦</i><span>Cortes madurados</span><i>✦</i>
+    <span>Leña de encino</span><i>✦</i><span>Mezquite de Sonora</span><i>✦</i><span>Maíz criollo nixtamalizado</span><i>✦</i><span>Mezcales de autor</span><i>✦</i><span>Cortes madurados</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ============ MENU ============ -->
+<section class="section menu" id="menu">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="eyebrow"><span class="dot"></span> La carta</p>
+      <h2 class="h2">Sabores que nacen <em>de la brasa</em></h2>
+      <p class="section__lead">Una carta corta y honesta que cambia con la temporada. Todo pasa por el fuego, aunque sea un instante.</p>
+    </header>
+
+    <div class="tabs reveal" role="tablist" aria-label="Categorías del menú">
+      <span class="tabs__pill" aria-hidden="true"></span>
+      <button role="tab" class="tab is-active" aria-selected="true" data-cat="entradas">Entradas</button>
+      <button role="tab" class="tab" aria-selected="false" data-cat="cortes">Cortes</button>
+      <button role="tab" class="tab" aria-selected="false" data-cat="tacos">Tacos</button>
+      <button role="tab" class="tab" aria-selected="false" data-cat="postres">Postres</button>
+      <button role="tab" class="tab" aria-selected="false" data-cat="bebidas">Bebidas</button>
+    </div>
+
+    <div class="dishes" id="dishes" aria-live="polite">
+      <!-- Entradas -->
+      <article class="dish" data-cat="entradas"><div class="dish__art g1"><svg><use href="#i-avocado"/></svg></div><div class="dish__body"><div class="dish__top"><h3>Guacamole al carbón</h3><span class="dish__lead"></span><span class="price">$185</span></div><p>Aguacate tatemado, serrano asado, chapulín de Oaxaca y totopos de maíz azul.</p><div class="tags"><span class="tag tag--chef">★ Favorito del chef</span><span class="tag">Vegetariano</span></div></div></article>
+      <article class="dish" data-cat="entradas"><div class="dish__art g2"><svg><use href="#i-bone"/></svg></div><div class="dish__body"><div class="dish__top"><h3>Tuétano a la leña</h3><span class="dish__lead"></span><span class="price">$245</span></div><p>Tuétano rostizado, salsa verde cruda, sal de mar y tortillas hechas a mano.</p><div class="tags"><span class="tag">Para compartir</span></div></div></article>
+      <article class="dish" data-cat="entradas"><div class="dish__art g3"><svg><use href="#i-corn"/></svg></div><div class="dish__body"><div class="dish__top"><h3>Elote de la brasa</h3><span class="dish__lead"></span><span class="price">$120</span></div><p>Mayonesa de chipotle ahumado, queso Cotija añejo y polvo de chile piquín.</p><div class="tags"><span class="tag">Vegetariano</span></div></div></article>
+      <article class="dish" data-cat="entradas"><div class="dish__art g4"><svg><use href="#i-chili"/></svg></div><div class="dish__body"><div class="dish__top"><h3>Aguachile negro</h3><span class="dish__lead"></span><span class="price">$265</span></div><p>Camarón de Sinaloa, ceniza de chiles, pepino, cebolla morada y aceite de cilantro.</p><div class="tags"><span class="tag tag--hot">Picante</span></div></div></article>
+      <!-- Cortes -->
+      <article class="dish" data-cat="cortes" hidden><div class="dish__art g2"><svg><use href="#i-steak"/></svg></div><div class="dish__body"><div class="dish__top"><h3>Rib eye 400 g</h3><span class="dish__lead"></span><span class="price">$890</span></div><p>Madurado 28 días, mantequilla de tuétano y sal de Colima. Servido al término que prefieras.</p><div class="tags"><span class="tag tag--chef">★ Favorito del chef</span></div></div></article>
+      <article class="dish" data-cat="cortes" hidden><div class="dish__art g5"><svg><use href="#i-tomahawk"/></svg></div><div class="dish__body"><div class="dish__top"><h3>Tomahawk 1.2 kg</h3><span class="dish__lead"></span><span class="price">$2,450</span></div><p>Para dos o tres personas. Con papas a las cenizas, cebollitas y tres salsas de molcajete.</p><div class="tags"><span class="tag">Para compartir</span></div></div></article>
+      <article class="dish" data-cat="cortes" hidden><div class="dish__art g1"><svg><use href="#i-steak"/></svg></div><div class="dish__body"><div class="dish__top"><h3>Arrachera de la casa</h3><span class="dish__lead"></span><span class="price">$520</span></div><p>300 g marinados en naranja agria y achiote, con nopales asados y frijoles charros.</p><div class="tags"></div></div></article>
+      <article class="dish" data-cat="cortes" hidden><div class="dish__art g6"><svg><use href="#i-fish"/></svg></div><div class="dish__body"><div class="dish__top"><h3>Pescado zarandeado</h3><span class="dish__lead"></span><span class="price">$640</span></div><p>Pesca del día con adobo de chiles secos, ensalada de hinojo y tortillas recién hechas.</p><div class="tags"><span class="tag">Para compartir</span></div></div></article>
+      <!-- Tacos -->
+      <article class="dish" data-cat="tacos" hidden><div class="dish__art g4"><svg><use href="#i-taco"/></svg></div><div class="dish__body"><div class="dish__top"><h3>Tacos de costilla</h3><span class="dish__lead"></span><span class="price">$260</span></div><p>Orden de tres. Costilla de res ahumada 14 horas, salsa macha y cebolla curtida.</p><div class="tags"><span class="tag tag--chef">★ Favorito del chef</span></div></div></article>
+      <article class="dish" data-cat="tacos" hidden><div class="dish__art g3"><svg><use href="#i-pineapple"/></svg></div><div class="dish__body"><div class="dish__top"><h3>Pastor de leña</h3><span class="dish__lead"></span><span class="price">$195</span></div><p>Trompo de cerdo al carbón, piña asada, cilantro y salsa de chile de árbol.</p><div class="tags"><span class="tag tag--hot">Picante</span></div></div></article>
+      <article class="dish" data-cat="tacos" hidden><div class="dish__art g6"><svg><use href="#i-taco"/></svg></div><div class="dish__body"><div class="dish__top"><h3>Tacos de pulpo</h3><span class="dish__lead"></span><span class="price">$285</span></div><p>Pulpo a las brasas, chorizo de la casa, frijol refrito y salsa de habanero tatemado.</p><div class="tags"></div></div></article>
+      <article class="dish" data-cat="tacos" hidden><div class="dish__art g7"><svg><use href="#i-mushroom"/></svg></div><div class="dish__body"><div class="dish__top"><h3>Tacos de hongos</h3><span class="dish__lead"></span><span class="price">$185</span></div><p>Setas y huitlacoche salteados con epazote, queso Oaxaca gratinado al fuego.</p><div class="tags"><span class="tag">Vegetariano</span></div></div></article>
+      <!-- Postres -->
+      <article class="dish" data-cat="postres" hidden><div class="dish__art g3"><svg><use href="#i-flan"/></svg></div><div class="dish__body"><div class="dish__top"><h3>Flan de cajeta quemada</h3><span class="dish__lead"></span><span class="price">$145</span></div><p>Cremoso, con caramelo de cajeta de Celaya y un toque de sal ahumada.</p><div class="tags"><span class="tag tag--chef">★ Favorito del chef</span></div></div></article>
+      <article class="dish" data-cat="postres" hidden><div class="dish__art g2"><svg><use href="#i-churro"/></svg></div><div class="dish__body"><div class="dish__top"><h3>Churros de la brasa</h3><span class="dish__lead"></span><span class="price">$135</span></div><p>Azúcar con canela, chocolate de metate caliente y cajeta para sumergir.</p><div class="tags"><span class="tag">Para compartir</span></div></div></article>
+      <article class="dish" data-cat="postres" hidden><div class="dish__art g7"><svg><use href="#i-icecream"/></svg></div><div class="dish__body"><div class="dish__top"><h3>Helado de elote</h3><span class="dish__lead"></span><span class="price">$125</span></div><p>Hecho en casa, con crumble de pinole y miel de agave tostada.</p><div class="tags"></div></div></article>
+      <article class="dish" data-cat="postres" hidden><div class="dish__art g5"><svg><use href="#i-banana"/></svg></div><div class="dish__body"><div class="dish__top"><h3>Plátano a la leña</h3><span class="dish__lead"></span><span class="price">$130</span></div><p>Plátano macho caramelizado en piloncillo, crema de rancho y nuez garapiñada.</p><div class="tags"></div></div></article>
+      <!-- Bebidas -->
+      <article class="dish" data-cat="bebidas" hidden><div class="dish__art g6"><svg><use href="#i-mezcal"/></svg></div><div class="dish__body"><div class="dish__top"><h3>Mezcal de la casa</h3><span class="dish__lead"></span><span class="price">$160</span></div><p>Espadín joven de Santiago Matatlán, con naranja y sal de gusano.</p><div class="tags"><span class="tag">45 ml</span></div></div></article>
+      <article class="dish" data-cat="bebidas" hidden><div class="dish__art g4"><svg><use href="#i-cocktail"/></svg></div><div class="dish__body"><div class="dish__top"><h3>Margarita de tamarindo</h3><span class="dish__lead"></span><span class="price">$175</span></div><p>Tamarindo tatemado, tequila blanco, limón y escarchado de chile.</p><div class="tags"><span class="tag tag--chef">★ Favorito del chef</span></div></div></article>
+      <article class="dish" data-cat="bebidas" hidden><div class="dish__art g7"><svg><use href="#i-jar"/></svg></div><div class="dish__body"><div class="dish__top"><h3>Agua de temporada</h3><span class="dish__lead"></span><span class="price">$65</span></div><p>Fruta de mercado del día, endulzada apenas con piloncillo.</p><div class="tags"><span class="tag">Sin alcohol</span></div></div></article>
+      <article class="dish" data-cat="bebidas" hidden><div class="dish__art g1"><svg><use href="#i-olla"/></svg></div><div class="dish__body"><div class="dish__top"><h3>Café de olla</h3><span class="dish__lead"></span><span class="price">$60</span></div><p>Café de Veracruz con canela y piloncillo, preparado en olla de barro.</p><div class="tags"><span class="tag">Sin alcohol</span></div></div></article>
+    </div>
+    <p class="menu__note reveal">Precios en pesos mexicanos, IVA incluido. Pregunta por nuestras opciones sin gluten.</p>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCIA ============ -->
+<section class="section exp" id="experiencia">
+  <div class="exp__shapes" aria-hidden="true">
+    <span class="shape shape--a" data-speed="-0.08"></span>
+    <span class="shape shape--b" data-speed="0.06"></span>
+    <span class="shape shape--c" data-speed="-0.14"></span>
+    <svg class="shape shape--ring" data-speed="0.1" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="70"/></svg>
+  </div>
+  <div class="container exp__grid">
+    <div class="exp__copy reveal">
+      <p class="eyebrow"><span class="dot"></span> La experiencia</p>
+      <h2 class="h2">Una cocina abierta, <em>un fuego que no se apaga</em></h2>
+      <p class="section__lead">Desde la barra se ve todo: la leña que cruje, el humo que sube, las tortillas que se inflan en el comal. Cocinamos frente a ti porque no tenemos nada que esconder.</p>
+      <ul class="features">
+        <li><span class="features__ico"><svg class="ico"><use href="#i-wood"/></svg></span><div><h3>Leña seleccionada</h3><p>Encino y mezquite de productores con manejo forestal responsable.</p></div></li>
+        <li><span class="features__ico"><svg class="ico"><use href="#i-leaf"/></svg></span><div><h3>Producto de temporada</h3><p>Compramos directo a milperos y pescadores; la carta cambia con ellos.</p></div></li>
+        <li><span class="features__ico"><svg class="ico"><use href="#i-agave"/></svg></span><div><h3>Maridaje con mezcal</h3><p>Una carta de destilados de pequeños productores de Oaxaca y Durango.</p></div></li>
+      </ul>
+    </div>
+    <div class="stats">
+      <div class="stat reveal" style="--d:0"><strong><span data-count="14">0</span><sup>h</sup></strong><p>de ahumado lento para nuestra costilla de res</p></div>
+      <div class="stat reveal" style="--d:1"><strong><span data-count="700">0</span><sup>°C</sup></strong><p>en el corazón de la parrilla de encino</p></div>
+      <div class="stat reveal" style="--d:2"><strong><span data-count="32">0</span></strong><p>etiquetas de mezcal y destilados de agave</p></div>
+      <div class="stat reveal" style="--d:3"><strong><span data-count="100">0</span><sup>%</sup></strong><p>maíz criollo nixtamalizado en casa cada mañana</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIA ============ -->
+<section class="section gallery" id="galeria">
+  <div class="container">
+    <header class="section__head section__head--row reveal">
+      <div>
+        <p class="eyebrow"><span class="dot"></span> Galería</p>
+        <h2 class="h2">Instantes <em>junto al fuego</em></h2>
+      </div>
+      <p class="section__lead">Un recorrido por la casa: la parrilla, el salón, la barra de mezcal y los pequeños rituales de cada servicio.</p>
+    </header>
+    <div class="mosaic">
+      <figure class="tile tile--a reveal">
+        <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" class="tile__art">
+          <defs><radialGradient id="gA" cx="50%" cy="85%" r="75%"><stop offset="0" stop-color="#FFB25B"/><stop offset=".35" stop-color="#E2683C"/><stop offset=".75" stop-color="#5A1E10"/><stop offset="1" stop-color="#1D110C"/></radialGradient></defs>
+          <rect width="400" height="400" fill="url(#gA)"/>
+          <g fill="none" stroke="#2A140B" stroke-width="7" stroke-linecap="round" opacity=".85"><path d="M40 250h320M40 280h320M40 310h320M40 340h320"/></g>
+          <g fill="none" stroke="#FFE3B0" stroke-width="2" stroke-linecap="round" opacity=".55"><path d="M120 240c-10-30 20-40 8-80 30 20 30 50 20 80"/><path d="M200 240c-16-46 30-60 12-120 46 30 46 80 28 120"/><path d="M280 240c-8-24 16-32 6-64 24 16 24 40 16 64"/></g>
+          <g fill="#FFD59A"><circle cx="150" cy="120" r="2"/><circle cx="240" cy="90" r="1.6"/><circle cx="300" cy="150" r="2.2"/><circle cx="100" cy="170" r="1.4"/><circle cx="210" cy="60" r="1.2"/></g>
+        </svg>
+        <figcaption><small>01 · La parrilla</small><span>Encino a 700 °C, desde el primer servicio</span></figcaption>
+      </figure>
+      <figure class="tile tile--b reveal" style="--d:1">
+        <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" class="tile__art">
+          <defs><linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3F4A2C"/><stop offset="1" stop-color="#141A0F"/></linearGradient></defs>
+          <rect width="300" height="300" fill="url(#gB)"/>
+          <g fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(150 230)"><path d="M0 0V-150M0 0c-30-40-80-60-120-60 30 30 60 50 120 60zM0 0c30-40 80-60 120-60-30 30-60 50-120 60zM0 -10c-20-55-50-95-80-115 8 55 40 95 80 115zM0 -10c20-55 50-95 80-115-8 55-40 95-80 115zM0-20c-8-50-22-90-40-120 0 50 15 90 40 120zM0-20c8-50 22-90 40-120 0 50-15 90-40 120z"/></g>
+        </svg>
+        <figcaption><small>02 · Mezcal</small><span>32 etiquetas de pequeños productores</span></figcaption>
+      </figure>
+      <figure class="tile tile--c reveal" style="--d:2">
+        <svg viewBox="0 0 300 600" preserveAspectRatio="xMidYMid slice" class="tile__art">
+          <defs><linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2420"/><stop offset=".6" stop-color="#4A3428"/><stop offset="1" stop-color="#8A4A2A"/></linearGradient></defs>
+          <rect width="300" height="600" fill="url(#gC)"/>
+          <g fill="none" stroke="#F4EBDD" stroke-width="1.6" stroke-linecap="round" opacity=".35"><path d="M150 600c-60-80 60-120 0-200s60-120 0-200 40-120 0-200"/><path d="M110 600c-40-70 50-110 10-180s40-110 0-180"/><path d="M200 600c-40-60 50-100 10-170s40-120 0-190 30-80 10-140"/></g>
+        </svg>
+        <figcaption><small>03 · Humo</small><span>Ahumamos 14 horas, sin prisas</span></figcaption>
+      </figure>
+      <figure class="tile tile--d reveal" style="--d:1">
+        <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" class="tile__art">
+          <defs><linearGradient id="gD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9A441"/><stop offset="1" stop-color="#8C5A1C"/></linearGradient><pattern id="pD" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="5" fill="none" stroke="#FFF1CF" stroke-width="1.4" opacity=".45"/></pattern></defs>
+          <rect width="300" height="300" fill="url(#gD)"/><rect width="300" height="300" fill="url(#pD)"/>
+          <circle cx="150" cy="150" r="80" fill="#F4EBDD" opacity=".92"/><circle cx="150" cy="150" r="80" fill="none" stroke="#8C5A1C" stroke-width="1.4" stroke-dasharray="3 6"/>
+          <g fill="#C98A3A" opacity=".55"><circle cx="128" cy="130" r="7"/><circle cx="170" cy="160" r="9"/><circle cx="140" cy="178" r="5"/><circle cx="176" cy="122" r="4"/></g>
+        </svg>
+        <figcaption><small>04 · Comal</small><span>Tortillas de maíz criollo al momento</span></figcaption>
+      </figure>
+      <figure class="tile tile--e reveal">
+        <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" class="tile__art">
+          <rect width="300" height="300" fill="#1E1714"/>
+          <g fill="none" stroke-linecap="round"><circle cx="150" cy="150" r="110" stroke="#3A2C25" stroke-width="2"/><circle cx="150" cy="150" r="86" stroke="#F4EBDD" stroke-width="1.5" opacity=".75"/><circle cx="150" cy="150" r="62" stroke="#F4EBDD" stroke-width="1" opacity=".3"/></g>
+          <path d="M112 162c10-30 60-40 80-10 8 12-4 28-30 28-26 0-56-4-50-18z" fill="#8A2E18"/><path d="M118 158c14-18 48-24 66-6" stroke="#E2683C" stroke-width="2" fill="none" opacity=".8"/>
+          <g fill="#6E8B3D"><circle cx="186" cy="124" r="5"/><circle cx="196" cy="134" r="3.5"/><circle cx="178" cy="132" r="3"/></g>
+          <path d="M60 240l40-34M240 60l-36 30" stroke="#D9A441" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <figcaption><small>05 · Mesa del chef</small><span>Menú de degustación de 7 tiempos</span></figcaption>
+      </figure>
+      <figure class="tile tile--f reveal" style="--d:1">
+        <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" class="tile__art">
+          <defs><linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1D17"/><stop offset="1" stop-color="#120D0A"/></linearGradient><radialGradient id="gF2" cx="50%" cy="0%" r="60%"><stop offset="0" stop-color="#FFC774" stop-opacity=".55"/><stop offset="1" stop-color="#FFC774" stop-opacity="0"/></radialGradient></defs>
+          <rect width="600" height="300" fill="url(#gF)"/>
+          <g><path d="M120 0v70" stroke="#5A463A" stroke-width="1.5"/><path d="M104 70h32l-6 18h-20z" fill="#D9A441"/><ellipse cx="120" cy="150" rx="140" ry="90" fill="url(#gF2)" transform="translate(0 -60)"/></g>
+          <g><path d="M300 0v90" stroke="#5A463A" stroke-width="1.5"/><path d="M284 90h32l-6 18h-20z" fill="#D9A441"/><ellipse cx="300" cy="170" rx="150" ry="90" fill="url(#gF2)" transform="translate(0 -60)"/></g>
+          <g><path d="M480 0v60" stroke="#5A463A" stroke-width="1.5"/><path d="M464 60h32l-6 18h-20z" fill="#D9A441"/><ellipse cx="480" cy="140" rx="140" ry="90" fill="url(#gF2)" transform="translate(0 -60)"/></g>
+          <g fill="none" stroke="#F4EBDD" stroke-opacity=".28" stroke-width="2"><path d="M0 230h600"/><path d="M60 230v70M200 230v70M400 230v70M540 230v70"/><ellipse cx="130" cy="226" rx="60" ry="8"/><ellipse cx="300" cy="226" rx="60" ry="8"/><ellipse cx="470" cy="226" rx="60" ry="8"/></g>
+        </svg>
+        <figcaption><small>06 · El salón</small><span>60 lugares y una terraza bajo las jacarandas</span></figcaption>
+      </figure>
+      <figure class="tile tile--g reveal" style="--d:2">
+        <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" class="tile__art">
+          <defs><linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2683C"/><stop offset="1" stop-color="#7A2614"/></linearGradient></defs>
+          <rect width="300" height="300" fill="url(#gG)"/>
+          <path d="M70 140h160c0 50-36 86-80 86s-80-36-80-86z" fill="#2B211C"/><ellipse cx="150" cy="140" rx="80" ry="16" fill="#3C2E27"/><ellipse cx="150" cy="140" rx="64" ry="11" fill="#2F6B3A"/>
+          <path d="M100 230l-10 20M200 230l10 20M150 226v26" stroke="#2B211C" stroke-width="10" stroke-linecap="round"/>
+          <g fill="#2B211C" opacity=".35"><circle cx="110" cy="180" r="3"/><circle cx="140" cy="200" r="2.5"/><circle cx="180" cy="176" r="3"/><circle cx="196" cy="198" r="2"/></g>
+          <path d="M196 80l40-40" stroke="#F4EBDD" stroke-width="10" stroke-linecap="round" opacity=".9"/>
+        </svg>
+        <figcaption><small>07 · Molcajete</small><span>Salsas martajadas al momento</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESERVA ============ -->
+<section class="section reserve" id="reservar">
+  <div class="container reserve__grid">
+    <div class="reserve__copy reveal">
+      <p class="eyebrow"><span class="dot"></span> Reservaciones</p>
+      <h2 class="h2">Guarda tu lugar <em>junto al fuego</em></h2>
+      <p class="section__lead">Llena el formulario y te enviaremos la confirmación por WhatsApp en minutos. Para grupos de más de 10 personas, escríbenos directamente.</p>
+      <ul class="reserve__notes">
+        <li><svg class="ico"><use href="#i-check"/></svg> Tolerancia de 15 minutos</li>
+        <li><svg class="ico"><use href="#i-check"/></svg> Terraza pet friendly</li>
+        <li><svg class="ico"><use href="#i-check"/></svg> Valet parking de jueves a domingo</li>
+      </ul>
+    </div>
+
+    <div class="reserve__card reveal" style="--d:1">
+      <form class="form" id="reserveForm" novalidate>
+        <div class="field">
+          <label for="rName">Nombre completo</label>
+          <input id="rName" name="nombre" type="text" autocomplete="name" placeholder="¿A nombre de quién?" required minlength="2">
+          <span class="field__err" aria-live="polite"></span>
+        </div>
+        <div class="form__row">
+          <div class="field">
+            <span class="label" id="rPeopleLbl">Personas</span>
+            <div class="stepper" role="group" aria-labelledby="rPeopleLbl">
+              <button type="button" class="stepper__btn" data-step="-1" aria-label="Quitar una persona">−</button>
+              <output id="rPeople" aria-live="polite">2</output>
+              <button type="button" class="stepper__btn" data-step="1" aria-label="Agregar una persona">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="rDate">Fecha</label>
+            <input id="rDate" name="fecha" type="date" required>
+            <span class="field__err" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="rTime">Hora</label>
+          <div class="select">
+            <select id="rTime" name="hora" required>
+              <option value="">Elige un horario</option>
+            </select>
+          </div>
+          <span class="field__err" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="rNotes">Comentarios <span class="opt">(opcional)</span></label>
+          <textarea id="rNotes" name="comentarios" rows="3" placeholder="Cumpleaños, alergias, mesa en terraza…"></textarea>
+        </div>
+        <button type="submit" class="btn btn--ember btn--block"><svg class="ico"><use href="#i-wa"/></svg> Reservar por WhatsApp</button>
+        <p class="form__fine">Al enviar se abrirá WhatsApp con tu solicitud lista. No guardamos tus datos.</p>
+      </form>
+
+      <div class="success" id="reserveOk" hidden>
+        <div class="success__badge"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg></div>
+        <h3>¡Solicitud lista!</h3>
+        <p id="reserveSummary">Te esperamos.</p>
+        <p class="form__fine">Si WhatsApp no se abrió, <a id="reserveLink" href="#" target="_blank" rel="noopener">toca aquí para enviarla</a>.</p>
+        <button type="button" class="btn btn--ghost btn--sm" id="reserveAgain">Hacer otra reservación</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISITANOS ============ -->
+<section class="section visit" id="visitanos">
+  <div class="container visit__grid">
+    <div class="map reveal" aria-label="Mapa ilustrativo de la ubicación">
+      <svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice">
+        <rect width="600" height="440" fill="#1B1411"/>
+        <path d="M380 0h220v170H430c-30 0-50-20-50-50z" fill="#1F2A1A"/>
+        <g fill="#6E8B3D" opacity=".35"><circle cx="450" cy="50" r="10"/><circle cx="490" cy="80" r="14"/><circle cx="540" cy="40" r="9"/><circle cx="560" cy="120" r="12"/><circle cx="470" cy="130" r="8"/></g>
+        <g stroke="#2E231E" stroke-width="18" fill="none"><path d="M0 110h600M0 260h600M0 380h600M110 0v440M250 0v440M420 170v270M540 170v270"/></g>
+        <path d="M-20 440L330 -20" stroke="#3A2C25" stroke-width="30" fill="none"/>
+        <path d="M-20 440L330 -20" stroke="#D9A441" stroke-width="1.5" stroke-dasharray="10 12" fill="none" opacity=".5"/>
+        <g fill="#F4EBDD" opacity=".42" font-family="DM Sans, sans-serif" font-size="12" letter-spacing="2"><text x="140" y="290">CALLE COLIMA</text><text x="300" y="406">CALLE DURANGO</text><text x="270" y="105" transform="rotate(0)">AV. ÁLVARO OBREGÓN</text><text x="455" y="96" fill="#9DB57A">PARQUE</text></g>
+        <path d="M122 260L335 260" stroke="#E2683C" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10" class="map__route"/>
+      </svg>
+      <div class="map__pin" style="left:57%;top:52%"><span class="map__pulse"></span><span class="map__dot"><svg viewBox="0 0 64 64"><use href="#i-flame"/></svg></span><span class="map__label">Brasa &amp; Leña</span></div>
+    </div>
+
+    <div class="visit__info reveal" style="--d:1">
+      <p class="eyebrow"><span class="dot"></span> Visítanos</p>
+      <h2 class="h2">Roma Norte, <em>a fuego lento</em></h2>
+      <address>Calle Colima 218, Col. Roma Norte<br>Cuauhtémoc, 06700, Ciudad de México</address>
+      <div class="status" id="openStatus"><span class="status__dot"></span><span class="status__txt">Consultando horario…</span></div>
+      <table class="hours" id="hours">
+        <caption class="sr">Horario de atención</caption>
+        <tbody>
+          <tr data-day="1"><th>Lunes</th><td>Cerrado</td></tr>
+          <tr data-day="2"><th>Martes</th><td>13:00 – 23:00</td></tr>
+          <tr data-day="3"><th>Miércoles</th><td>13:00 – 23:00</td></tr>
+          <tr data-day="4"><th>Jueves</th><td>13:00 – 23:00</td></tr>
+          <tr data-day="5"><th>Viernes</th><td>13:00 – 00:30</td></tr>
+          <tr data-day="6"><th>Sábado</th><td>13:00 – 00:30</td></tr>
+          <tr data-day="0"><th>Domingo</th><td>13:00 – 19:00</td></tr>
+        </tbody>
+      </table>
+      <div class="visit__ctas">
+        <a class="btn btn--ember btn--sm" href="#reservar">Reservar mesa</a>
+        <a class="btn btn--ghost btn--sm" href="https://wa.me/525653491725?text=Hola%2C%20%C2%BFme%20pueden%20compartir%20c%C3%B3mo%20llegar%20a%20Brasa%20%26%20Le%C3%B1a%3F" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="#inicio" class="brand"><span class="brand__mark"><svg viewBox="0 0 64 64"><use href="#i-flame"/></svg></span><span class="brand__name">Brasa <em>&amp;</em> Leña</span></a>
+        <p>Cocina de fuego en el corazón de la Roma. Leña, maíz y mezcal desde 2019.</p>
+      </div>
+      <div class="footer__cols">
+        <div><h4>Explora</h4><a href="#menu">Menú</a><a href="#experiencia">Experiencia</a><a href="#galeria">Galería</a><a href="#reservar">Reservar</a></div>
+        <div><h4>Contacto</h4><a href="https://wa.me/525653491725" target="_blank" rel="noopener">WhatsApp</a><a href="#visitanos">Calle Colima 218</a><span>Mar – Dom</span></div>
+        <div><h4>Síguenos</h4>
+          <div class="social">
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></a>
+            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+            <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 6 5"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Brasa &amp; Leña. Negocio ficticio creado como demostración.</span>
+      <span>Hecho con fuego en CDMX</span>
+    </div>
+  </div>
+</footer>
+
+<script src="restaurante.js"></script>
+<script src="demo-badge.js"></script>
+</body>
+</html>
